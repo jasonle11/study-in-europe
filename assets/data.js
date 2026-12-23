@@ -614,3 +614,21 @@ function daysUntil(dateStr) {
   return Math.ceil((target - ref) / (1000 * 60 * 60 * 24));
 }
 
+
+const SCHOLARSHIPS = [
+  { country: 'BE', name: 'Master Mind Scholarships (Flanders)', status: 'upcoming', deadline: '15/01 – 15/03/2027 (tùy trường)', amount: '€5,375 hoặc €10,750/năm + học phí EEA', note: 'KU Leuven 15/01 · UAntwerp 01/02 · UGent cần LoA trước 01/03 · Hasselt 15/03. Xét GPA ≥ 3.5/4.0.' },
+  { country: 'BE', name: 'ARES Scholarships (Wallonia)', status: 'closed', deadline: 'ĐÃ ĐÓNG 18/09/2026', amount: 'Toàn phần (học phí + sinh hoạt)', note: 'Đợt mới dự kiến mở tháng 08/2027 cho năm học tiếp theo.' },
+  { country: 'BE', name: 'VLIR-UOS ICP Connect', status: 'upcoming', deadline: 'Theo từng ngành chỉ định', amount: 'Toàn phần', note: 'Chỉ áp dụng một số ngành nhất định (ví dụ Transportation Sciences ở UHasselt). Bắt buộc 2 thư giới thiệu.' },
+  { country: 'NL', name: 'TU Delft Justus & Louise van Effen', status: 'closed', deadline: 'ĐÃ ĐÓNG 01/12/2026', amount: 'Toàn phần học phí + sinh hoạt', note: 'Hạn năm sau dự kiến ~01/12/2027.' },
+  { country: 'NL', name: 'Maastricht UM NL-High Potential', status: 'closed', deadline: 'ĐÃ ĐÓNG 10/12/2026 (admission)', amount: 'Toàn phần học phí + €20,150/13th hoặc €38,750/25th', note: 'Hạn học bổng 01/02/2027 nhưng bắt buộc hoàn tất đơn MSc trước 10/12/2026.' },
+  { country: 'NL', name: 'Amsterdam Merit Scholarship (UvA)', status: 'urgent', deadline: '15/01/2027', amount: '~€25,900–€26,125', note: 'Rất cạnh tranh (~1 suất/khoa).' },
+  { country: 'NL', name: 'Utrecht Excellence Scholarship (UES)', status: 'upcoming', deadline: '01/02/2027', amount: 'Học phí hoặc học phí + sinh hoạt', note: 'Dành cho sinh viên thuộc top 10% lớp.' },
+  { country: 'NL', name: 'NL Scholarship (tuition year 1)', status: 'upcoming', deadline: 'Theo từng trường (TU/e, UM...)', amount: '€5,000 (chỉ năm đầu)', note: 'Không miễn toàn bộ học phí; dùng giảm áp lực năm 1.' },
+  { country: 'NL', name: 'Tilburg University Tuition Waiver', status: 'upcoming', deadline: 'Cùng đợt xét tuyển MSc', amount: 'Miễn 50% học phí', note: 'Xét theo thành tích học tập (merit) cho các quốc gia đủ điều kiện.' },
+  { country: 'DE', name: 'DAAD Study Scholarships (STEM / All Disciplines)', status: 'upcoming', deadline: 'Cổng mở 01/06 (xem hạn riêng VN)', amount: '€992/tháng + bảo hiểm + €460/năm', note: 'KHÔNG trả học phí — tối ưu nhất khi nộp trường €0 học phí (RWTH Aachen, UHH, LMU*). Cần thư giới thiệu.' },
+  { country: 'DE', name: 'Deutschlandstipendium', status: 'upcoming', deadline: 'Nộp sau khi có thư mời / nhập học', amount: '€300/tháng (tối thiểu 2 HK)', note: 'Không phân biệt quốc tịch, xét theo thành tích học tập tại từng trường.' },
+  { country: 'FR', name: 'France Excellence Vietnam (ĐSQ Pháp)', status: 'closed', deadline: 'ĐÃ ĐÓNG 04/12/2026', amount: 'Toàn phần cho M2 (12 tháng)', note: 'Phỏng vấn T2–T3/2027, kết quả T4–T5/2027.' },
+  { country: 'FR', name: 'France Excellence Eiffel 2027', status: 'urgent', deadline: '06/01/2027 (trường nộp CF)', amount: 'Học bổng chính phủ Pháp', note: 'Dành cho ứng viên Master dưới 29 tuổi; phần lớn trường đã khóa vòng đề cử nội bộ.' },
+  { country: 'FR', name: 'emlyon Excellence Scholarship', status: 'upcoming', deadline: 'Rolling đến 15/07/2027', amount: 'Giảm 5–10% (hoặc tới 35–50% diện khác)', note: 'GMAT Focus ≥ 645 giảm 10%; Focus ≥ 595 giảm 5%.' },
+  { country: 'FR', name: 'EDHEC Excellence / ESCP Merit / HEC Foundation', status: 'upcoming', deadline: 'Ưu tiên các vòng sớm (T1–T3/2027)', amount: '10%–25%+ học phí', note: 'Nộp càng sớm cơ hội học bổng trường càng cao.' }
+];
