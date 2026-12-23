@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyInEurope — Tổng quan 4 quốc gia (Bỉ · Hà Lan · Đức · Pháp)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; }
+    .card-hover { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -8px rgba(15,23,42,.12); border-color: #60a5fa; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i> Kỳ nhập học 2027–2028 · 100% tiếng Anh
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">StudyInEurope</h1>
+          <p class="text-sm text-slate-300 max-w-2xl">Trang tổng hợp so sánh nhanh <strong>Bỉ, Hà Lan, Đức và Pháp</strong> cho bậc Thạc sĩ ngành Data Science &amp; Business Analytics. Bấm vào từng quốc gia để mở trang chi tiết riêng.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a href="#deadlines" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 font-semibold transition">Hạn xin học sớm nhất</a>
+          <a href="#scholarships" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold transition">Học bổng (riêng)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-8">
+
+    <!-- 4 Country Hub Cards -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-lg font-bold text-slate-900">Chọn quốc gia để xem trang chi tiết riêng</h2>
+        <span class="text-xs text-slate-500">Tổng cộng 28 chương trình 100% tiếng Anh</span>
+      </div>
+      <div id="countryCards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Comparison Chart -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">So sánh nhanh 4 quốc gia (EUR)</h2>
+          <p class="text-xs text-slate-500">Chứng minh tài chính Visa/năm so với học phí Non-EEA tham chiếu/năm và lương Junior Data Net/tháng.</p>
+        </div>
+        <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Cập nhật T12/2026</span>
+      </div>
+      <div class="relative h-72">
+        <canvas id="overviewChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Side-by-side Country Matrix -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+      <h2 class="text-base font-bold text-slate-900 mb-3">Bảng đối chiếu nhanh 4 quốc gia</h2>
+      <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[760px]">
+        <thead>
+          <tr class="border-b-2 border-slate-200 text-xs uppercase text-slate-500">
+            <th class="py-2.5 px-3">Tiêu chí</th>
+            <th class="py-2.5 px-3">🇧🇪 Bỉ</th>
+            <th class="py-2.5 px-3">🇳🇱 Hà Lan</th>
+            <th class="py-2.5 px-3">🇩🇪 Đức</th>
+            <th class="py-2.5 px-3">🇫🇷 Pháp</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 text-slate-700">
+          <tr>
+            <td class="py-2.5 px-3 font-semibold">Học phí Non-EEA/năm</td>
+            <td class="py-2.5 px-3">~€3,600–€7,400</td>
+            <td class="py-2.5 px-3">€19,900–€34,200</td>
+            <td class="py-2.5 px-3">€0 (NRW/HH) · €1,500/kỳ (BW) · €4k–€6.8k/kỳ (TUM)</td>
+            <td class="py-2.5 px-3">€3,950 (công lập) · €28k–€58.9k (Grandes Écoles)</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold">CMTC Visa / năm</td>
+            <td class="py-2.5 px-3">~€10,800 (Blocked Account)</td>
+            <td class="py-2.5 px-3"><strong>€14,011.68</strong> (IND 2027)</td>
+            <td class="py-2.5 px-3"><strong>€11,904</strong> (Sperrkonto)</td>
+            <td class="py-2.5 px-3"><strong>€10,701</strong> (VLS-TS T12/2026)</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold">Lương Junior Data Net</td>
+            <td class="py-2.5 px-3">~€2,000–€2,350 + meal vouchers</td>
+            <td class="py-2.5 px-3">~€2,600–€3,200 (chưa gồm 8%)</td>
+            <td class="py-2.5 px-3">~€2,250–€2,750 (Tax Class 1)</td>
+            <td class="py-2.5 px-3">~€2,190–€3,140 (trước thuế TNCN)</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold">Visa tìm việc sau TN</td>
+            <td class="py-2.5 px-3">12 tháng</td>
+            <td class="py-2.5 px-3">Zoekjaar 1 năm</td>
+            <td class="py-2.5 px-3"><strong>18 tháng</strong> + Blue Card</td>
+            <td class="py-2.5 px-3">RECE 12 tháng</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold">Bẫy lớn nhất cần nhớ</td>
+            <td class="py-2.5 px-3">GMAT Focus ≥585 (KU Leuven); Course Descriptions</td>
+            <td class="py-2.5 px-3">Thiếu nhà ở; không có vé tàu DUO; bẫy 27% ruling</td>
+            <td class="py-2.5 px-3">APS Việt Nam (3–6 tháng); cần tiếng Đức B1–C1</td>
+            <td class="py-2.5 px-3">Campus France song song; hết CAF/APL tự động từ 07/2026</td>
+          </tr>
+          <tr>
+            <td class="py-2.5 px-3 font-semibold">Trang chi tiết</td>
+            <td class="py-2.5 px-3"><a href="belgium.html" class="font-bold text-blue-700 hover:underline">belgium.html →</a></td>
+            <td class="py-2.5 px-3"><a href="netherlands.html" class="font-bold text-blue-700 hover:underline">netherlands.html →</a></td>
+            <td class="py-2.5 px-3"><a href="germany.html" class="font-bold text-blue-700 hover:underline">germany.html →</a></td>
+            <td class="py-2.5 px-3"><a href="france.html" class="font-bold text-blue-700 hover:underline">france.html →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Admission Deadlines Focus -->
+    <section id="deadlines" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">10 hạn nộp hồ sơ XIN HỌC sớm nhất (2027–2028, 100% tiếng Anh)</h2>
+          <p class="text-xs text-slate-500">Chỉ tính hạn nộp nhập học (từ 24/12/2026); học bổng được tách riêng ở mục bên dưới.</p>
+        </div>
+        <select id="deadlineCountryFilter" onchange="renderUrgentDeadlines()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
+          <option value="ALL">Tất cả 4 quốc gia</option>
+          <option value="BE">🇧🇪 Bỉ</option>
+          <option value="NL">🇳🇱 Hà Lan</option>
+          <option value="DE">🇩🇪 Đức</option>
+          <option value="FR">🇫🇷 Pháp</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[660px]">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
+              <th class="py-2 px-3">Quốc gia</th>
+              <th class="py-2 px-3">Trường &amp; Ngành</th>
+              <th class="py-2 px-3">Hạn xin học</th>
+              <th class="py-2 px-3">Còn lại</th>
+              <th class="py-2 px-3">Xem chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="urgentDeadlinesBody" class="divide-y divide-slate-100 text-slate-700"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Separate Scholarships Section -->
+    <section id="scholarships" class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="award" class="w-5 h-5 text-amber-500"></i>
+            Học bổng (tách riêng khỏi hạn xin học)
+          </h2>
+          <p class="text-xs text-slate-500">Trạng thái cập nhật tính đến 24/12/2026.</p>
+        </div>
+        <select id="scholFilter" onchange="renderHubScholarships()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
+          <option value="ALL">Tất cả 4 quốc gia</option>
+          <option value="BE">🇧🇪 Bỉ</option>
+          <option value="NL">🇳🇱 Hà Lan</option>
+          <option value="DE">🇩🇪 Đức</option>
+          <option value="FR">🇫🇷 Pháp</option>
+        </select>
+      </div>
+      <div id="hubScholarshipsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>StudyInEurope — Dự án cá nhân tổng hợp dữ liệu du học Bỉ, Hà Lan, Đức, Pháp (T12/2026).</p>
+      <p>Luôn kiểm tra lại hạn nộp &amp; học phí chính thức trên website trường.</p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script>
+    function renderCountryCards() {
+      const codes = ['BE', 'NL', 'DE', 'FR'];
+      document.getElementById('countryCards').innerHTML = codes.map(code => {
+        const d = COUNTRY_DETAILS[code];
+        const progs = PROGRAMS.filter(p => p.country === code);
+        const soonest = progs.reduce((a, b) => a.deadline < b.deadline ? a : b);
+        const days = daysUntil(soonest.deadline);
+        return `
+          <a href="${d.slug}" class="card-hover block bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">${d.flag}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${d.badgeClass}">${progs.length} ngành 100% EN</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">${d.name} <span class="text-xs font-medium text-slate-400">(${d.englishName})</span></h3>
+                <p class="text-xs text-slate-500 mt-0.5">${d.tuitionSummary}</p>
+              </div>
+              <div class="space-y-1.5 text-xs text-slate-700 pt-1">
+                <p><strong>Hạn sớm nhất:</strong> ${soonest.deadlineLabel.split(' ')[0]} <span class="text-blue-700 font-semibold">(còn ${days} ngày)</span></p>
+                <p><strong>CMTC Visa:</strong> ${d.visaSummary}</p>
+                <p><strong>Visa sau TN:</strong> ${d.postStudyVisa}</p>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-800">
+              <span>Mở trang ${d.name}</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    function renderUrgentDeadlines() {
+      const c = document.getElementById('deadlineCountryFilter').value;
+      const list = PROGRAMS.filter(p => c === 'ALL' || p.country === c)
+        .sort((a, b) => a.deadline.localeCompare(b.deadline))
+        .slice(0, c === 'ALL' ? 10 : 20);
+      document.getElementById('urgentDeadlinesBody').innerHTML = list.map(p => {
+        const d = COUNTRY_DETAILS[p.country];
+        const days = daysUntil(p.deadline);
+        const badge = days <= 30 ? 'bg-red-100 text-red-800' : days <= 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-800';
+        return `
+          <tr>
+            <td class="py-2.5 px-3"><span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${d.badgeClass}">${d.flag} ${d.name}</span></td>
+            <td class="py-2.5 px-3"><span class="font-semibold text-slate-900">${p.univ}</span> — ${p.name}</td>
+            <td class="py-2.5 px-3 font-bold text-blue-900 whitespace-nowrap">${p.deadlineLabel}</td>
+            <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badge}">Còn ${days} ngày</span></td>
+            <td class="py-2.5 px-3"><a href="${d.slug}" class="text-xs font-semibold text-blue-700 hover:underline">Mở ${d.slug} →</a></td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderHubScholarships() {
+      const c = document.getElementById('scholFilter').value;
+      const list = SCHOLARSHIPS.filter(s => c === 'ALL' || s.country === c);
+      document.getElementById('hubScholarshipsGrid').innerHTML = list.map(s => {
+        const d = COUNTRY_DETAILS[s.country];
+        const stBadge = s.status === 'closed' ? '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">ĐÃ ĐÓNG</span>'
+          : s.status === 'urgent' ? '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-800 text-[10px] font-bold">SẮP ĐÓNG</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">CÒN HẠN</span>';
+        return `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${d.badgeClass}">${d.flag} ${d.name}</span>
+              ${stBadge}
+            </div>
+            <p class="text-xs font-bold text-slate-900">${s.name}</p>
+            <p class="text-[11px] text-blue-900 font-semibold">Hạn: ${s.deadline}</p>
+            <p class="text-[11px] text-slate-600">${s.amount}</p>
+          </div>`;
+      }).join('');
+    }
+
+    function renderOverviewChart() {
+      new Chart(document.getElementById('overviewChart'), {
+        type: 'bar',
+        data: {
+          labels: ['🇧🇪 Bỉ', '🇳🇱 Hà Lan', '🇩🇪 Đức', '🇫🇷 Pháp (Công lập)', '🇫🇷 Pháp (Grandes Écoles)'],
+          datasets: [
+            { label: 'Chứng minh tài chính Visa / năm (€)', data: [10800, 14012, 11904, 10701, 10701], backgroundColor: 'rgba(30,58,138,.85)', borderRadius: 6 },
+            { label: 'Học phí Non-EEA tham chiếu / năm (€)', data: [6200, 25500, 3388, 4055, 29300], backgroundColor: 'rgba(245,158,11,.85)', borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => '€' + (v / 1000) + 'k' } } } }
+      });
+    }
+
+    renderCountryCards();
+    renderUrgentDeadlines();
+    renderHubScholarships();
+    renderOverviewChart();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

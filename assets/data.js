@@ -1,0 +1,616 @@
+const COUNTRY_META = {
+  BE: { name: 'Bỉ', flag: '🇧🇪', badgeClass: 'badge-be' },
+  NL: { name: 'Hà Lan', flag: '🇳🇱', badgeClass: 'badge-nl' },
+  DE: { name: 'Đức', flag: '🇩🇪', badgeClass: 'badge-de' },
+  FR: { name: 'Pháp', flag: '🇫🇷', badgeClass: 'badge-fr' }
+};
+
+const PROGRAMS = [
+  // --- BELGIUM (8 programs) ---
+  {
+    id: 'be-kul-mbe', country: 'BE', univ: 'KU Leuven', city: 'Leuven',
+    name: 'Master of Business Engineering (MBE)', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 7400, tuitionLabel: 'Tham chiếu Non-EEA (~€7,400–€9,000/năm*)',
+    gmatStatus: 'required', gmatLabel: 'GMAT Focus ≥ 585 (Q ≥ 81)',
+    gmatDetail: 'Bắt buộc GMAT Focus ≥ 585 & Quant ≥ 81 (hoặc GRE ≥ 165 Q / 154 V; bản 10th cũ: 620 / Q ≥ 49). Miễn nếu bằng đại học liên quan thuộc Top 200 THE/QS hoặc bằng từ Bỉ.',
+    english: 'IELTS Academic 7.0 (các band ≥ 6.5)',
+    prereq: '≥36 ECTS Kinh tế/KD, ≥45 ECTS Định lượng/KHTN, ≥6 ECTS ICT/lập trình + Course Descriptions.',
+    lor: 'Không bắt buộc ở yêu cầu cơ bản (riêng học bổng Science@Leuven có yêu cầu).',
+    deadline: '2027-03-01', deadlineLabel: '01/03/2027',
+    scholarship: 'Master Mind (kèm hồ sơ nhập học): 15/01/2027',
+    url: 'https://www.kuleuven.be/programmes/master-business-engineering'
+  },
+  {
+    id: 'be-kul-mbis', country: 'BE', univ: 'KU Leuven', city: 'Leuven',
+    name: 'Master of Business & Information Systems Engineering (MBIS)', field: 'Info Systems',
+    bgType: 'biz_tech', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 7400, tuitionLabel: 'Tham chiếu Non-EEA (~€7,400–€9,000/năm*)',
+    gmatStatus: 'required', gmatLabel: 'GMAT Focus ≥ 585 (Q ≥ 81)',
+    gmatDetail: 'Bắt buộc GMAT Focus ≥ 585 & Quant ≥ 81 (hoặc GRE ≥ 165 Q / 154 V; bản 10th cũ: 620 / Q ≥ 49). Miễn nếu thuộc Top 200 THE/QS hoặc bằng từ Bỉ.',
+    english: 'IELTS Academic 7.0 (các band ≥ 6.5)',
+    prereq: '36 ECTS Kinh tế/KD, 24 ECTS Định lượng/KHTN, 27 ECTS Hệ thống thông tin/lập trình.',
+    lor: 'Không bắt buộc ở yêu cầu cơ bản.',
+    deadline: '2027-03-01', deadlineLabel: '01/03/2027',
+    scholarship: 'Master Mind: 15/01/2027',
+    url: 'https://www.kuleuven.be/programmes/master-business-and-information-systems-engineering'
+  },
+  {
+    id: 'be-kul-mim', country: 'BE', univ: 'KU Leuven', city: 'Leuven / Brussels',
+    name: 'Master of Information Management (MIM)', field: 'Info Systems',
+    bgType: 'biz_tech', duration: 1, durationLabel: '1 năm (60 ECTS)',
+    tuition: 7400, tuitionLabel: 'Tham chiếu Non-EEA (~€7,400–€9,000/năm*)',
+    gmatStatus: 'required', gmatLabel: 'GMAT Focus ≥ 585 (Q ≥ 80)',
+    gmatDetail: 'Bắt buộc GMAT Focus ≥ 585 & Quant ≥ 80 (hoặc GRE ≥ 162 Q / 154 V; bản 10th cũ: 620 / Q ≥ 48). Miễn nếu thuộc Top 200 THE/QS.',
+    english: 'IELTS Academic 7.0 (các band ≥ 6.5)',
+    prereq: 'Bằng cử nhân Kinh tế/Kinh doanh/CNTT + Course Descriptions.',
+    lor: 'Không bắt buộc ở yêu cầu cơ bản.',
+    deadline: '2027-03-01', deadlineLabel: '01/03/2027',
+    scholarship: 'Master Mind: 15/01/2027',
+    url: 'https://www.kuleuven.be/programmes/master-information-management'
+  },
+  {
+    id: 'be-ugent-be', country: 'BE', univ: 'Ghent University (UGent)', city: 'Ghent',
+    name: 'MSc Business Engineering – Data Analytics', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 6400, tuitionLabel: 'Tham chiếu Non-EEA (~€6,000–€6,800/năm*)',
+    gmatStatus: 'required', gmatLabel: 'Bắt buộc (Non-EEA): Focus ≥ 565',
+    gmatDetail: 'Bắt buộc GMAT Focus ≥ 565 (Quant ≥ 81), hoặc GMAT 10th 600 / Q ≥ 49, hoặc GRE 162 Q / 152 V cho mọi bằng ngoài EEA.',
+    english: 'Trình độ B2 tiếng Anh',
+    prereq: 'Cử nhân Kinh tế/Kinh doanh/Kỹ thuật có nền tảng Toán, Thống kê & Data Analytics.',
+    lor: 'Không bắt buộc ở hồ sơ tự túc.',
+    deadline: '2027-04-01', deadlineLabel: '01/04/2027',
+    scholarship: 'Master Mind: cần có thư mời học (LoA) trước 01/03/2027',
+    url: 'https://www.ugent.be/eb/en'
+  },
+  {
+    id: 'be-uantwerp-dbe', country: 'BE', univ: 'University of Antwerp', city: 'Antwerp',
+    name: 'MSc Digital Business Engineering', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 6500, tuitionLabel: 'Tham chiếu Non-EEA (~€6,000–€7,000/năm*)',
+    gmatStatus: 'optional', gmatLabel: 'Có thể yêu cầu: Focus ≥ 565',
+    gmatDetail: 'Có thể yêu cầu với SV quốc tế; nếu yêu cầu/nộp kèm: GMAT Focus ≥ 565 (Quant ≥ 81).',
+    english: 'IELTS Academic 6.5 (mỗi band ≥ 6.0)',
+    prereq: 'Bằng đại học liên quan + thư động lực + kiểm tra nền tảng định lượng/CNTT.',
+    lor: 'Không bắt buộc (riêng học bổng Master Mind tại UAntwerp cũng ghi rõ không cần).',
+    deadline: '2027-02-28', deadlineLabel: '28/02/2027 (bản cứng 31/05)',
+    scholarship: 'Master Mind: 01/02/2027 (cổng mở 04/11/2026)',
+    url: 'https://www.uantwerpen.be/en/study/programmes/all-programmes/digital-business-engineering/'
+  },
+  {
+    id: 'be-vub-be', country: 'BE', univ: 'VUB (Vrije Universiteit Brussel)', city: 'Brussels',
+    name: 'MSc Business Engineering: Business & Technology', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 4200, tuitionLabel: 'Tham chiếu Non-EEA (~€4,000–€4,500/năm*)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Chủ yếu xét bảng điểm, tín chỉ Kinh tế/Kỹ thuật và thư động lực.',
+    english: 'IELTS / TOEFL B2–C1',
+    prereq: 'Bằng đại học Business Engineering / Kinh tế - Công nghệ.',
+    lor: 'Có thể yêu cầu bổ sung 2 thư giới thiệu (Letter of recommendation 1 & 2).',
+    deadline: '2027-03-31', deadlineLabel: '31/03/2027 (mở 15/11/2026)',
+    scholarship: 'Master Mind theo lịch VUB (khai giảng 13/09/2027)',
+    url: 'https://www.vub.be/en/studying-vub'
+  },
+  {
+    id: 'be-uhasselt-sds', country: 'BE', univ: 'Hasselt University', city: 'Hasselt',
+    name: 'MSc Statistics and Data Science', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 3600, tuitionLabel: 'Tham chiếu Non-EEA (~€3,500–€4,000/năm*)',
+    gmatStatus: 'optional', gmatLabel: 'Khuyến khích GRE General',
+    gmatDetail: 'Khuyến khích nộp GRE General Test (không đặt điểm sàn).',
+    english: 'IELTS 6.5 / nhận Duolingo ≥ 120',
+    prereq: 'Bắt buộc Course Descriptions tiếng Anh cho mọi môn Toán, Thống kê, định lượng.',
+    lor: 'Không bắt buộc cho admission thường (VLIR-UOS yêu cầu 2 thư).',
+    deadline: '2027-04-01', deadlineLabel: '01/04/2027 (xác thực +1 tuần)',
+    scholarship: 'Master Mind: 15/03/2027 (nên nộp admission trước 01/02)',
+    url: 'https://www.uhasselt.be/en/study-at-uhasselt/master-of-statistics-and-data-science'
+  },
+  {
+    id: 'be-ulb-ds', country: 'BE', univ: 'ULB / UCLouvain / UNamur', city: 'Brussels / Wallonia',
+    name: 'MSc / Specialized Master in Data Science', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '1–2 năm (60–120 ECTS)',
+    tuition: 4175, tuitionLabel: 'Wallonia Non-EEA (~€4,175/năm*)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Riêng ULB Specialized Master in Data Science, Big Data bắt buộc đã có sẵn bằng Thạc sĩ khi ứng tuyển.',
+    english: 'B2–C1 tiếng Anh',
+    prereq: 'Lưu ý: UCLouvain thu lệ phí xét duyệt ~€200 (trừ vào học phí nếu đậu).',
+    lor: 'Không bắt buộc cứng (ULB cho phép nộp tùy chọn 0–3 thư).',
+    deadline: '2027-03-31', deadlineLabel: '31/03/2027',
+    scholarship: 'ARES 2027–2028 đã đóng 18/09/2026 (đợt mới mở T8/2027)',
+    url: 'https://www.ulb.be/en'
+  },
+
+  // --- NETHERLANDS (7 programs) ---
+  {
+    id: 'nl-tudelft-dsait', country: 'NL', univ: 'TU Delft', city: 'Delft',
+    name: 'MSc Data Science & AI Technology (DSAIT)', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 26479, tuitionLabel: '€25,633–€26,479/năm (2027–28)',
+    gmatStatus: 'required', gmatLabel: 'Bắt buộc GRE General',
+    gmatDetail: 'Bắt buộc GRE revised General Test (không công bố điểm sàn cứng trong trích lục).',
+    english: 'IELTS 7.0 (band ≥ 6.5) / TOEFL 100 (cũ) hoặc 5.0 (mới); không Duolingo',
+    prereq: 'BSc CS (≥120 ECTS CS, ≥15 ECTS Toán/Xác suất & Software Dev); CGPA ≥75%; thư động lực 1,000–1,500 từ + 2–3 ý tưởng luận văn.',
+    lor: 'Cần cho học bổng; kiểm tra biểu mẫu trực tuyến cho hồ sơ thường.',
+    deadline: '2027-01-15', deadlineLabel: '15/01/2027 (Sắp đóng!)',
+    scholarship: 'Justus & Louise van Effen: ĐÃ ĐÓNG 01/12/2026',
+    url: 'https://www.tudelft.nl/onderwijs/opleidingen/masters/dsait/msc-data-science-and-artificial-intelligence-technology/admission-and-application/non-eu-efta-applicants-with-an-international-bachelor-degree'
+  },
+  {
+    id: 'nl-tue-dsai', country: 'NL', univ: 'TU/e Eindhoven', city: 'Eindhoven',
+    name: 'MSc Data Science & Artificial Intelligence (DS&AI)', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 22400, tuitionLabel: '€20,500–€22,400/năm (2027–28)',
+    gmatStatus: 'none', gmatLabel: 'Không nêu bắt buộc chung',
+    gmatDetail: 'Xét 8 nhóm môn cốt lõi (CS, Data Science, Math, Engineering) + kiểm tra bằng từng nước.',
+    english: 'IELTS Academic / TOEFL iBT (không Duolingo)',
+    prereq: 'BSc liên quan CS/DS/Math/Engineering; thư động lực.',
+    lor: 'Chưa xác minh yêu cầu bắt buộc.',
+    deadline: '2027-05-01', deadlineLabel: '01/05/2027',
+    scholarship: 'Tham gia NL Scholarship (€5,000 năm 1) & ALSP',
+    url: 'https://www.tue.nl/en/education/graduate-school/master-data-science-and-artificial-intelligence/admissions-and-enrollment'
+  },
+  {
+    id: 'nl-uva-ds', country: 'NL', univ: 'University of Amsterdam (UvA)', city: 'Amsterdam',
+    name: 'MSc Information Studies: Data Science track', field: 'Data Science',
+    bgType: 'cs_math', duration: 1, durationLabel: '1 năm (60 ECTS)',
+    tuition: 34200, tuitionLabel: '€34,200/năm (2027–28)',
+    gmatStatus: 'none', gmatLabel: 'Kiểm tra theo bằng',
+    gmatDetail: 'Xét tuyển chọn lọc (một số track giới hạn chỉ tiêu).',
+    english: 'IELTS/TOEFL chuẩn (KHÔNG nhận Duolingo, Home, One Skill Retake)',
+    prereq: 'BSc liên quan CS, Info Systems, AI hoặc định lượng có lập trình/dữ liệu.',
+    lor: 'Tùy kiểm tra trên portal.',
+    deadline: '2027-01-31', deadlineLabel: '31/01/2027 (Track DS)',
+    scholarship: 'Amsterdam Merit Scholarship (AMS): 15/01/2027',
+    url: 'https://www.uva.nl/en/education/master-s/master-s-programmes/item/information-studies-data-science.html'
+  },
+  {
+    id: 'nl-rsm-bim', country: 'NL', univ: 'RSM / Erasmus University', city: 'Rotterdam',
+    name: 'MSc Business Information Management (BIM)', field: 'Info Systems',
+    bgType: 'biz_tech', duration: 1, durationLabel: '1 năm (60 ECTS)',
+    tuition: 28000, tuitionLabel: '€28,000/năm (2027–28 xác nhận)',
+    gmatStatus: 'required', gmatLabel: 'GMAT Focus ≥ 565 / GRE ≥ 316',
+    gmatDetail: 'Bắt buộc cho bằng ngoài NL: GMAT Focus Edition ≥ 565, hoặc GMAT 10th ≥ 600, hoặc GRE ≥ 316.',
+    english: 'Trình độ C1 (IELTS / TOEFL / Cambridge)',
+    prereq: 'BSc đại học nghiên cứu, nền tảng kinh doanh/IT/định lượng. Giới hạn TỐI ĐA 500 hồ sơ!',
+    lor: 'Nộp GMAT & tiếng Anh trước 31/01 nếu đăng ký sớm.',
+    deadline: '2027-05-15', deadlineLabel: '15/05/2027 (hoặc khi đủ 500 đơn)',
+    scholarship: 'Kiểm tra học bổng RSM Non-EEA (Trustfonds chỉ cho EEA)',
+    url: 'https://www.rsm.nl/education/master/msc-programmes/msc-business-information-management/'
+  },
+  {
+    id: 'nl-tilburg-baor', country: 'NL', univ: 'Tilburg University', city: 'Tilburg',
+    name: 'MSc Business Analytics & Operations Research (BAOR)', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 1, durationLabel: '1 năm (60 ECTS)',
+    tuition: 19900, tuitionLabel: '€19,900/năm (2026–27 std)',
+    gmatStatus: 'required', gmatLabel: 'Bắt buộc GMAT (10th ≥ 550 / Focus)',
+    gmatDetail: 'Yêu cầu GMAT (bản 10th ≥ 550 hoặc GMAT Focus tương đương theo EER 2026–27) hoặc GRE.',
+    english: 'IELTS / TOEFL bắt buộc trước khi nộp',
+    prereq: 'BSc Econometrics, OR, Math hoặc Business Analytics định lượng + Course List template.',
+    lor: 'SOP (thư động lực) bắt buộc.',
+    deadline: '2027-04-01', deadlineLabel: '01/04/2027 (kỳ T9)',
+    scholarship: 'Tilburg Univ. Waiver (miễn 50% học phí diện merit)',
+    url: 'https://www.tilburguniversity.edu/education/masters-programs/information-management-strategy-and-governance/application'
+  },
+  {
+    id: 'nl-uu-ads', country: 'NL', univ: 'Utrecht University', city: 'Utrecht',
+    name: 'MSc Applied Data Science', field: 'Data Science',
+    bgType: 'cs_math', duration: 1, durationLabel: '1 năm (60 ECTS)',
+    tuition: 22000, tuitionLabel: '€22,000/năm (2027–28*)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Trang chính ghi €22,000/năm (lưu ý một trang phụ ghi €26,100 — xác nhận lại trước khi đóng).',
+    english: 'IELTS 6.5 (band ≥ 6.0) / TOEFL 93 (cũ) hoặc 4.5 (mới); không One Skill Retake',
+    prereq: 'BSc liên quan có nền tảng Thống kê & Lập trình tốt.',
+    lor: 'Kiểm tra biểu mẫu trên trang khoa GSNS.',
+    deadline: '2027-04-01', deadlineLabel: '01/04/2027',
+    scholarship: 'Utrecht Excellence Scholarship (UES): 01/02/2027',
+    url: 'https://www.uu.nl/en/masters/applied-data-science'
+  },
+  {
+    id: 'nl-um-dsdm', country: 'NL', univ: 'Maastricht University', city: 'Maastricht',
+    name: 'MSc Data Science for Decision Making (DSDM)', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 25500, tuitionLabel: '€25,500/năm (2027–28 xác nhận)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Lưu ý: trong Studielink chương trình này đăng ký dưới tên tUL (transnationale Universiteit Limburg).',
+    english: 'IELTS/TOEFL theo quy định UM',
+    prereq: 'BSc Toán/CS/DS/AI/OR tương đương Nuffic; vững Giải tích, ĐSTT, XSTK, Lập trình.',
+    lor: 'Không liệt kê bắt buộc trong danh mục giấy tờ DSDM cơ bản.',
+    deadline: '2027-05-01', deadlineLabel: '01/05/2027',
+    scholarship: 'NL-High Potential: hạn hoàn tất MSc đã đóng 10/12/2026',
+    url: 'https://www.maastrichtuniversity.nl/education/master/programmes/data-science-decision-making/admission-requirements'
+  },
+
+  // --- GERMANY (7 programs) ---
+  {
+    id: 'de-tum-dea', country: 'DE', univ: 'TU Munich (TUM)', city: 'Munich / Garching',
+    name: 'M.Sc. Data Engineering and Analytics', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 13600, tuitionLabel: '€6,800/kỳ (~€13,600/năm) + phí HK',
+    gmatStatus: 'none', gmatLabel: 'Không ghi bắt buộc',
+    gmatDetail: 'Đánh giá năng lực 2 vòng (có bài test campus T7–T9 cho kỳ WiSe). Bắt buộc APS Việt Nam.',
+    english: 'Chứng chỉ tiếng Anh chuẩn TUM',
+    prereq: 'BSc Tin học/CS tương đương B.Sc. Informatics của TUM + mô tả môn học + essay.',
+    lor: 'Không bắt buộc (riêng DAAD cần).',
+    deadline: '2027-05-31', deadlineLabel: '31/05/2027 (nên nộp trước 31/03)',
+    scholarship: 'DAAD (€992/tháng, không trả học phí) / Deutschlandstipendium (€300/tháng)',
+    url: 'https://www.tum.de/en/studies/degree-programs/detail/data-engineering-and-analytics-master-of-science-msc'
+  },
+  {
+    id: 'de-tum-mt', country: 'DE', univ: 'TU Munich (TUM)', city: 'Munich / Garching',
+    name: 'M.Sc. Management & Technology', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 8000, tuitionLabel: '€4,000/kỳ (~€8,000/năm) + phí HK',
+    gmatStatus: 'optional', gmatLabel: 'GMAT tùy chọn (cộng điểm)',
+    gmatDetail: 'Chọn đúng chuyên ngành 100% EN (tất cả Management specs + Tech minor Computer Eng/Industrial Eng/Sustainable Energies). GMAT tùy chọn; KHÔNG nhận GRE. Bắt buộc APS VN.',
+    english: 'Bài thi chuẩn hoặc ≥12 ECTS học bằng EN hoặc GMAT ≥53rd pct',
+    prereq: 'Tối thiểu 140 ECTS khi nộp (≥25 ECTS Business, ≥10 ECTS Econ, ≥15 ECTS Eng/Sci).',
+    lor: 'Không bắt buộc ở admission.',
+    deadline: '2027-05-31', deadlineLabel: '01/04 – 31/05/2027',
+    scholarship: 'Deutschlandstipendium €300/tháng',
+    url: 'https://www.mgt.tum.de/programs/master-in-management-technology'
+  },
+  {
+    id: 'de-lmu-sds', country: 'DE', univ: 'LMU Munich', city: 'Munich',
+    name: 'M.Sc. Statistics and Data Science', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 194, tuitionLabel: '€0 học phí* (+€97/kỳ phí cơ bản)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Có bài test 2 tuần + phỏng vấn vòng 2. *Một nguồn phụ ghi €3,000/kỳ ở Bavaria, cần xác nhận trực tiếp LMU. Bắt buộc APS VN.',
+    english: 'B2 hoặc xác nhận MOI tiếng Anh',
+    prereq: 'BSc Thống kê/DS (min 150 ECTS khi nộp), vững nền toán thống kê + R/Python.',
+    lor: 'Không bắt buộc ở admission.',
+    deadline: '2027-05-15', deadlineLabel: '15/05/2027 (khoa, mở 01/04)',
+    scholarship: 'DAAD €992/tháng / Deutschlandstipendium €300/tháng',
+    url: 'https://www.stat.lmu.de/en/studies/interested-master/'
+  },
+  {
+    id: 'de-mannheim-mmds', country: 'DE', univ: 'University of Mannheim', city: 'Mannheim',
+    name: 'Mannheim Master in Data Science (MMDS)', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 3388, tuitionLabel: '€1,500/kỳ (BW) + €194/kỳ',
+    gmatStatus: 'optional', gmatLabel: 'GRE là tiêu chí xét chính',
+    gmatDetail: 'Với diện cần nộp GRE, điểm Quant + Verbal là tiêu chí chọn duy nhất. Bắt buộc APS Việt Nam.',
+    english: 'C1 / TOEFL iBT ≥ 72 (có thể nộp bù đến 15/08)',
+    prereq: 'BSc liên quan IT/lập trình, toán/thống kê + GPA.',
+    lor: 'Không bắt buộc ở admission.',
+    deadline: '2027-05-15', deadlineLabel: '15/05 – 31/05/2027 (mở 01/04)',
+    scholarship: 'Deutschlandstipendium €300/tháng',
+    url: 'https://www.uni-mannheim.de/en/academics/before-your-studies/programs/mannheim-master-in-data-science/'
+  },
+  {
+    id: 'de-rwth-ds', country: 'DE', univ: 'RWTH Aachen', city: 'Aachen',
+    name: 'M.Sc. Data Science', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 750, tuitionLabel: '€0 học phí (+€298–€375/kỳ*)',
+    gmatStatus: 'required', gmatLabel: 'Bắt buộc GRE (Q > 75%ile)',
+    gmatDetail: 'Non-EU/EEA BẮT BUỘC GRE: Quant >75th pct, Verbal >15th pct, AW ≥ 3.5 (code 8504). Bắt buộc APS VN.',
+    english: 'B2 (IELTS ≥ 5.5 / TOEFL iBT ≥ 90)',
+    prereq: 'BSc Toán/CS/Vật lý đáp ứng đúng số tín chỉ chuyên môn (CS: Prog 8, DSA 8, DB 6...). *Phí HK đã gồm Deutschland-Semesterticket.',
+    lor: 'Không bắt buộc ở admission.',
+    deadline: '2027-03-01', deadlineLabel: '01/03/2027 (Non-EU WiSe)',
+    scholarship: 'DAAD €992/tháng (tối ưu vì học phí €0)',
+    url: 'https://sc.informatik.rwth-aachen.de/de/studium/master/master-data-science/application-for-admission/'
+  },
+  {
+    id: 'de-hd-dcs', country: 'DE', univ: 'Heidelberg University', city: 'Heidelberg',
+    name: 'M.Sc. Data and Computer Science', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 3380, tuitionLabel: '€1,500/kỳ (BW) + €189.80/kỳ',
+    gmatStatus: 'none', gmatLabel: 'Không yêu cầu GRE',
+    gmatDetail: 'Xét GPA tối thiểu tương đương điểm Đức 2.3 + personal statement. Bắt buộc APS Việt Nam.',
+    english: 'B2 (IELTS ≥ 5.5 / TOEFL iBT ≥ 72)',
+    prereq: 'BSc CS/Math/Physics (≥50% CS + luận văn CS).',
+    lor: 'Không bắt buộc ở admission.',
+    deadline: '2027-03-15', deadlineLabel: '15/03/2027 (mở 01/02)',
+    scholarship: 'DAAD / Deutschlandstipendium',
+    url: 'https://www.uni-heidelberg.de/en/study/all-subjects/computer-science/data-and-computer-science-master'
+  },
+  {
+    id: 'de-uhh-dsai', country: 'DE', univ: 'University of Hamburg', city: 'Hamburg',
+    name: 'M.Sc. Data Science and AI (DSAI)', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 700, tuitionLabel: '€0 học phí (+phí HK)',
+    gmatStatus: 'none', gmatLabel: 'Không yêu cầu GRE',
+    gmatDetail: 'Bắt buộc APS Việt Nam. Nộp qua cổng STiNE.',
+    english: 'C1 BẮT BUỘC (IELTS ≥ 7.0 / TOEFL iBT ≥ 95)',
+    prereq: 'BSc CS/Math/Stats mạnh (nếu chưa TN còn tối đa 30 ECTS và đã bắt đầu luận văn).',
+    lor: 'Không bắt buộc ở admission.',
+    deadline: '2027-03-31', deadlineLabel: '15/02 – 31/03/2027',
+    scholarship: 'DAAD €992/tháng (tối ưu vì học phí €0)',
+    url: 'https://www.inf.uni-hamburg.de/en/studies/master/dsai.html'
+  },
+
+  // --- FRANCE (7 programs) ---
+  {
+    id: 'fr-xhec-dsai', country: 'FR', univ: 'HEC Paris & École Polytechnique', city: 'Paris / Saclay',
+    name: 'MSc Data Science & AI for Business (X-HEC)', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 2, durationLabel: '2 năm (140 ECTS)',
+    tuition: 29468, tuitionLabel: '~€58,935 tổng (~€29,468/năm)',
+    gmatStatus: 'required', gmatLabel: 'Bắt buộc GMAT / Focus / GRE / TAGE',
+    gmatDetail: 'Không miễn bài thi. HEC gợi ý GMAT Focus ~645–655 (hoặc GMAT cũ median 710 / GRE ~320). Phí đơn €150.',
+    english: 'C1 (IELTS 7.0, không band < 6.5)',
+    prereq: 'Cử nhân nền tảng Toán, Kinh tế, Tài chính hoặc Kỹ thuật xuất sắc.',
+    lor: 'Yêu cầu 1 thư giới thiệu học thuật.',
+    deadline: '2027-02-17', deadlineLabel: '17/02/2027 (Round 3)',
+    scholarship: 'HEC Foundation scholarships + Eiffel (06/01)',
+    url: 'https://www.hec.edu/en/master-s-programs/master-science-data-science-ai-business-x-hec'
+  },
+  {
+    id: 'fr-essec-dsbai', country: 'FR', univ: 'ESSEC & CentraleSupélec', city: 'Cergy / Gif-sur-Yvette',
+    name: 'Master in Data Sciences & Business AI (DSBAI)', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 2, durationLabel: '1–2 năm',
+    tuition: 24965, tuitionLabel: '€34,740 (1 năm) / €49,930 tổng (2 năm)',
+    gmatStatus: 'required', gmatLabel: 'Bắt buộc GMAT / Focus / GRE / TAGE',
+    gmatDetail: 'Bắt buộc nộp GMAT, GMAT Focus, GRE (code 0839) hoặc TAGE MAGE. Từ 2027 bằng ngoài Pháp nộp qua cổng CentraleSupélec.',
+    english: 'IELTS ≥ 6.5 / TOEFL iBT ≥ 95 / TOEIC ≥ 850',
+    prereq: 'Bac+3 (2 năm) hoặc Bac+4 (1 năm).',
+    lor: 'Kiểm tra trực tiếp cổng CentraleSupélec.',
+    deadline: '2027-01-06', deadlineLabel: 'R2: 06/01 · R3: 17/02 · R4: 26/04',
+    scholarship: 'Eiffel + học bổng trường',
+    url: 'https://www.essec.edu/en/program/master-data-sciences-business-analytics/'
+  },
+  {
+    id: 'fr-escp-baai', country: 'FR', univ: 'ESCP Business School', city: 'Paris / Berlin / Madrid',
+    name: 'MSc in Business Analytics & AI', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 1, durationLabel: '15 tháng (Grade de Master)',
+    tuition: 28200, tuitionLabel: '€28,200 trọn khóa (2027)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc GMAT/GRE',
+    gmatDetail: 'Không bắt buộc trong checklist chính thức; phỏng vấn bắt buộc. Phí đơn €130; +€3,600 nếu <240 ECTS.',
+    english: 'IELTS / TOEFL / TOEIC L&R',
+    prereq: 'Cử nhân ≥180 ECTS (kèm kỳ online nếu <240 ECTS).',
+    lor: 'Khuyến nghị mạnh nộp 2 thư giới thiệu.',
+    deadline: '2027-01-06', deadlineLabel: 'S1: 06/01 · S2: 15/02 · S3: 30/03 · S4: 02/06',
+    scholarship: 'ESCP 10% merit/social exemption',
+    url: 'https://escp.eu/programmes/specialised-masters-MSc/MSc-in-Business-Analytics-in-AI'
+  },
+  {
+    id: 'fr-emlyon-dsai', country: 'FR', univ: 'emlyon business school', city: 'Paris',
+    name: 'Master in Data Science & AI Strategy', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 1, durationLabel: '12 hoặc 24 tháng',
+    tuition: 29300, tuitionLabel: '€29,300 (1 năm) / €39,300 (2 năm)',
+    gmatStatus: 'optional', gmatLabel: 'Tùy chọn (Focus 645+ = giảm 10%)',
+    gmatDetail: 'Không bắt buộc nhưng GMAT Focus ≥ 645 (cũ 700+) được học bổng Excellence 10%; Focus ≥ 595 giảm 5%.',
+    english: 'Bài kiểm tra số & tiếng Anh đầu vào',
+    prereq: 'Cử nhân ≥180 ECTS (hệ 2 năm) hoặc 4 năm/Master (hệ 1 năm).',
+    lor: 'Theo cổng rolling admissions.',
+    deadline: '2027-07-15', deadlineLabel: 'Rolling đến 15/07/2027',
+    scholarship: 'Học bổng lên đến 35–50% (Excellence / Dean\'s Choice)',
+    url: 'https://em-lyon.com/en/student/master/master-data-science-and-ai-strategy'
+  },
+  {
+    id: 'fr-edhec-daai', country: 'FR', univ: 'EDHEC Business School', city: 'Lille',
+    name: 'MSc in Data Analytics & Artificial Intelligence', field: 'Data Science',
+    bgType: 'biz_tech', duration: 1, durationLabel: '12–18 tháng',
+    tuition: 29900, tuitionLabel: '~€29,900 trọn khóa (ước tính*)',
+    gmatStatus: 'optional', gmatLabel: 'Xác minh cho hệ MSc lẻ',
+    gmatDetail: '*Mức €29,900 từ bảng tham chiếu; xác nhận lại brochure 2027–2028 chính thức. Phí đơn €100.',
+    english: 'IELTS ≥ 6.5 / TOEFL ≥ 92 / Duolingo ≥ 110',
+    prereq: 'Cử nhân tối thiểu 3 năm (Kỹ thuật, Kinh doanh hoặc Tài chính).',
+    lor: 'Thường 2 thư giới thiệu + CV + thư động lực.',
+    deadline: '2027-01-19', deadlineLabel: 'R2: 19/01 · R3: 09/03 · R5: 01/06',
+    scholarship: 'Excellence lên đến 25% (đợt sớm)',
+    url: 'https://www.edhec.edu/en/programmes/masters-degree/apply-online'
+  },
+  {
+    id: 'fr-dauphine-iasd', country: 'FR', univ: 'Paris Dauphine–PSL', city: 'Paris',
+    name: 'M2 AI, Systems, Data (IASD)', field: 'Data Science',
+    bgType: 'cs_math', duration: 1, durationLabel: '1 năm (M2, 60 ECTS)',
+    tuition: 4055, tuitionLabel: '€3,950/năm + €105 CVEC (công lập)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Giảng dạy bằng tiếng Anh, sĩ số 45 SV. BẮT BUỘC nộp SONG SONG Études en France + MyCandidature!',
+    english: 'Tốt tiếng Anh (dạy bằng EN)',
+    prereq: 'M1 CS / Toán ứng dụng / DS (tương đương 240 ECTS), vững Python & ML.',
+    lor: 'Theo hồ sơ MyCandidature.',
+    deadline: '2027-02-01', deadlineLabel: 'EEF VN ~01/02 · PSL S1: 26/03–07/06',
+    scholarship: 'Eiffel + xin miễn giảm học phí công lập',
+    url: 'https://dauphine.psl.eu/en/training/masters-degrees/applications-and-admissions-for-master/artificial-intelligence-systems-data-iasd-masters-year-2'
+  }
+];
+
+const COMPANIES = [
+  // Belgium
+  { country: 'BE', sector: 'Finance', enterprise: ['BNP Paribas Fortis', 'KBC', 'ING', 'Belfius', 'Euroclear', 'Degroof Petercam', "Moody's", 'CM'], startup: ['Keyrock'] },
+  { country: 'BE', sector: 'Consulting', enterprise: ['Deloitte', 'PwC', 'EY', 'KPMG', 'Accenture', 'Capgemini', 'CGI', 'Cegeka', 'Delaware', 'Devoteam'], startup: ['Data Minded', 'Dataroots', 'element61', 'Datashift', 'Biztory', 'Sentiance', 'MultiMinds', 'Bluecrux'] },
+  { country: 'BE', sector: 'Tech', enterprise: ['Siemens'], startup: ['Collibra', 'Showpad', 'DataCamp', 'Soda Data'] },
+  { country: 'BE', sector: 'Retail', enterprise: ['Colruyt Group', 'Procter & Gamble', 'La Lorraine Bakery Group'], startup: [] },
+  { country: 'BE', sector: 'Industrial', enterprise: ['Janssen / J&J', 'GSK', 'Pfizer', 'IQVIA', 'imec', 'Port of Antwerp-Bruges', 'Pauwels Consulting', 'VeroTech'], startup: ['Gorilla (Energy Data)'] },
+  // Netherlands
+  { country: 'NL', sector: 'Finance', enterprise: ['ING', 'ABN AMRO', 'Rabobank', 'NN Group', 'Aegon', 'DLL'], startup: ['Adyen', 'Mollie', 'Bunq', 'Backbase', 'Ohpen'] },
+  { country: 'NL', sector: 'Consulting', enterprise: ['EY', 'Deloitte', 'PwC', 'KPMG', 'Capgemini Engineering', 'Accenture'], startup: ['GoDataDriven (Xebia Data)', 'Anchormen', 'Pipple'] },
+  { country: 'NL', sector: 'Tech', enterprise: ['ASML', 'NXP Semiconductors', 'Booking.com', 'Philips', 'TomTom', 'Thermo Fisher'], startup: ['Vinted', 'Miro', 'Catawiki', 'Bird', 'Elastic'] },
+  { country: 'NL', sector: 'Retail', enterprise: ['Ahold Delhaize (bol.com)', 'Unilever', 'Heineken', 'IKEA NL', 'FrieslandCampina'], startup: ['Picnic', 'Crisp', 'Just Eat Takeaway'] },
+  { country: 'NL', sector: 'Industrial', enterprise: ['Shell', 'KLM', 'Port of Rotterdam', 'Maersk NL', 'Vattenfall', 'Siemens Healthineers'], startup: ['Swapfiets', 'Coolblue', 'Leyden Labs', 'Dexter Energy'] },
+  // Germany
+  { country: 'DE', sector: 'Finance', enterprise: ['Allianz', 'Munich Re', 'Deutsche Bank', 'Commerzbank', 'ING Germany'], startup: ['N26', 'Trade Republic', 'Scalable Capital', 'Raisin'] },
+  { country: 'DE', sector: 'Consulting', enterprise: ['McKinsey / QuantumBlack', 'BCG X', 'Bain', 'Deloitte', 'PwC', 'EY', 'KPMG', 'Accenture'], startup: ['Alexander Thamm', 'b.telligent', 'D ONE'] },
+  { country: 'DE', sector: 'Tech', enterprise: ['SAP', 'Siemens', 'Bosch', 'BMW', 'Mercedes-Benz', 'VW / CARIAD', 'Infineon'], startup: ['Celonis', 'Aleph Alpha', 'Helsing', 'Personio', 'Contentful', 'GetYourGuide'] },
+  { country: 'DE', sector: 'Retail', enterprise: ['Schwarz Group (Lidl)', 'Aldi', 'REWE Group', 'Adidas', 'Henkel', 'Beiersdorf'], startup: ['Zalando', 'HelloFresh', 'Delivery Hero', 'About You'] },
+  { country: 'DE', sector: 'Industrial', enterprise: ['Bayer', 'Merck KGaA', 'Boehringer Ingelheim', 'BioNTech', 'E.ON', 'EnBW', 'DHL Group', 'DB'], startup: ['Enpal', '1Komma5°', 'sennder', 'Forto'] },
+  // France
+  { country: 'FR', sector: 'Finance', enterprise: ['BNP Paribas', 'Société Générale', 'AXA', 'Crédit Agricole'], startup: ['Qonto', 'Alan', 'Lydia', 'Swan'] },
+  { country: 'FR', sector: 'Consulting', enterprise: ['BCG', 'Capgemini Invent', 'Deloitte', 'KPMG France', 'Sogeti', 'IBM Interactive'], startup: ['Magellan Consulting', 'Eulidia', 'Ekimetrics', 'Artefact'] },
+  { country: 'FR', sector: 'Tech', enterprise: ['Meta FAIR Paris'], startup: ['Mistral AI', 'Dataiku', 'Criteo', 'BlaBlaCar', 'Deezer', 'Doctolib', 'Contentsquare'] },
+  { country: 'FR', sector: 'Retail', enterprise: ["L'Oréal", 'Procter & Gamble', 'LVMH', 'Kering', 'Carrefour', 'Danone'], startup: ['Back Market', 'Vestiaire Collective', 'Mirakl'] },
+  { country: 'FR', sector: 'Industrial', enterprise: ['TotalEnergies', 'Engie', 'Airbus', 'CMA-CGM', 'Sanofi', 'SNCF'], startup: ['Exotec', 'Verkor', 'Owkin'] }
+];
+
+const CHECKLIST_GROUPS = [
+  {
+    title: '1. Hồ sơ chung (tất cả 4 nước)',
+    items: [
+      { id: 'c-passport', text: 'Hộ chiếu bản scan màu còn hạn dài' },
+      { id: 'c-cv', text: 'CV học thuật / công việc 1–2 trang tiếng Anh (làm rõ đồ án Data, Toán/Thống kê, code)' },
+      { id: 'c-ml', text: 'Thư động lực (Motivation Letter / SOP) cá nhân hóa theo từng trường' },
+      { id: 'c-deg', text: 'Bằng tốt nghiệp + bảng điểm tất cả các năm + bản dịch công chứng (sworn translation nếu yêu cầu)' },
+      { id: 'c-syl', text: 'Mô tả môn học (Course Descriptions / Syllabus) cho các môn Toán, Thống kê, Kinh tế, CNTT' },
+      { id: 'c-eng', text: 'Chứng chỉ tiếng Anh (IELTS Academic 6.5–7.0 / TOEFL — tránh Duolingo nếu nộp Hà Lan)' },
+      { id: 'c-gmat', text: 'Điểm GMAT Focus Edition / GRE (nếu nộp KU Leuven, UGent, TU Delft, RSM, Tilburg, RWTH, HEC, ESSEC)' },
+      { id: 'c-lor', text: 'Chuẩn bị sẵn 1–2 thư giới thiệu tiếng Anh (bắt buộc ở X-HEC, VUB nếu hỏi, ESCP khuyến nghị 2 thư)' }
+    ]
+  },
+  {
+    title: '2. Bẫy & giấy tờ riêng: 🇧🇪 Bỉ & 🇳🇱 Hà Lan',
+    items: [
+      { id: 'be-1', text: 'Bỉ: Kiểm tra xác thực bản cứng (UHasselt +1 tuần sau hạn; UAntwerp trước 31/05/2027)' },
+      { id: 'be-2', text: 'Bỉ: Hỏi xác nhận đăng ký cư trú (domicile) bằng văn bản khi thuê phòng ở ghép' },
+      { id: 'nl-1', text: 'Hà Lan: Đăng ký cả Studielink VÀ cổng riêng của trường (OSIRIS / OLAF / MyApplication)' },
+      { id: 'nl-2', text: 'Hà Lan: Chuẩn bị tiền mặt chuyển khoản Escrow IND 2027 (€14,011.68 + học phí năm 1)' },
+      { id: 'nl-3', text: 'Hà Lan: Tạo tài khoản ROOM.nl ngay khi đậu; lịch khám lao phổi (TB test) trong 3 tháng đầu' }
+    ]
+  },
+  {
+    title: '3. Bẫy & giấy tờ riêng: 🇩🇪 Đức',
+    items: [
+      { id: 'de-1', text: 'Chứng chỉ APS Việt Nam ($250 USD) — nộp trước cuối T2 (phỏng vấn T5) hoặc cuối T8 (T11)' },
+      { id: 'de-2', text: 'Kiểm tra yêu cầu VPD qua uni-assist (mất 4–6 tuần xử lý!)' },
+      { id: 'de-3', text: 'Mở tài khoản phong tỏa Sperrkonto (€11,904/năm = €992/tháng) + phí dịch vụ' },
+      { id: 'de-4', text: 'Đăng ký địa chỉ Anmeldung trong vòng 2 tuần sau khi nhận nhà' }
+    ]
+  },
+  {
+    title: '4. Bẫy & giấy tờ riêng: 🇫🇷 Pháp',
+    items: [
+      { id: 'fr-1', text: 'Nộp SONG SONG Campus France (Études en France VN) + cổng trường (tránh bị từ chối như Dauphine–PSL)' },
+      { id: 'fr-2', text: 'Chứng minh tài chính VLS-TS theo mức mới từ T12/2026: €891.75/tháng (€10,701/năm)' },
+      { id: 'fr-3', text: 'Lập hồ sơ bảo lãnh thuê nhà Visale (miễn phí 18–30 tuổi) hoặc GarantMe + DossierFacile' },
+      { id: 'fr-4', text: 'Đóng CVEC (€105) trước khi nhập học & xác thực VLS-TS trên ANEF (€100) trong 3 tháng đầu' }
+    ]
+  }
+];
+
+const COST_MODEL = {
+  BE: {
+    visaAnnual: 10800,
+    juniorNetMid: 2175,
+    bonusNote: '+ meal vouchers ~€160/tháng & thưởng tháng 13',
+    student: { major: { shared: 650, private: 1050, other: 430 }, mid: { shared: 470, private: 800, other: 360 } },
+    junior: { major: { shared: 620, private: 1020, other: 680 }, mid: { shared: 500, private: 850, other: 620 } }
+  },
+  NL: {
+    visaAnnual: 14012,
+    juniorNetMid: 2900,
+    bonusNote: '+ 8% holiday allowance (tháng 5); thường KHÔNG có 27% ruling',
+    student: { major: { shared: 800, private: 1350, other: 480 }, mid: { shared: 600, private: 1050, other: 420 } },
+    junior: { major: { shared: 900, private: 1550, other: 750 }, mid: { shared: 700, private: 1150, other: 680 } }
+  },
+  DE: {
+    visaAnnual: 11904,
+    juniorNetMid: 2500,
+    bonusNote: 'Ước tính Tax Class 1 (~60% của €45k–€55k gross)',
+    student: { major: { shared: 820, private: 1450, other: 460 }, mid: { shared: 520, private: 920, other: 380 } },
+    junior: { major: { shared: 820, private: 1600, other: 700 }, mid: { shared: 600, private: 1100, other: 620 } }
+  },
+  FR: {
+    visaAnnual: 10701,
+    juniorNetMid: 2650,
+    bonusNote: 'Net trước thuế TNCN (~€35k–€52k gross); không còn CAF tự động',
+    student: { major: { shared: 750, private: 1100, other: 450 }, mid: { shared: 420, private: 680, other: 360 } },
+    junior: { major: { shared: 800, private: 1200, other: 680 }, mid: { shared: 480, private: 780, other: 600 } }
+  }
+};
+
+const SECTOR_NAMES = {
+  Finance: 'Tài chính, Ngân hàng & Bảo hiểm',
+  Consulting: 'Tư vấn & Data / AI Agencies',
+  Tech: 'Tech, SaaS, AI & Bán dẫn',
+  Retail: 'Bán lẻ, Luxury & FMCG',
+  Industrial: 'Dược, Năng lượng, Hàng không & Logistics'
+};
+
+const COUNTRY_DETAILS = {
+  BE: {
+    slug: 'belgium.html',
+    name: 'Bỉ',
+    flag: '🇧🇪',
+    englishName: 'Belgium',
+    badgeClass: 'bg-amber-100 text-amber-900 border-amber-200',
+    heroGradient: 'from-amber-950 via-slate-900 to-slate-900',
+    tuitionSummary: '€3,600–€7,400/năm',
+    visaSummary: 'Blocked Account (~€10,800/năm)',
+    postStudyVisa: '12 tháng tìm việc sau tốt nghiệp',
+    juniorSalary: '€2,600–€3,300 gross/th (~€2,000–€2,350 net)',
+    perks: 'Meal vouchers (~€150–€170/tháng), thưởng tháng 13, mobility budget/xe công ty.',
+    transportTitle: 'Ưu đãi đi lại sinh viên tại Bỉ',
+    transportText: 'Brussels STIB/MIVB dưới 25 tuổi chỉ ~€12/năm; De Lijn (Flanders) & TEC (Wallonia) ~€12/tháng; SNCB vé mùa SV 10/12 tháng hoặc Student Multi.',
+    housingTip: 'Ưu tiên đăng ký sớm KTX trường (KU Leuven Stuvo €525–€553; UGent €391–€501) để tiết kiệm và tránh thuế nhà thứ 2 ở Brussels. Ở ghép (colocation) dùng chung bếp/WC giúp lương Junior dư €600–€950+/tháng.',
+    languageDaily: 'Brussels và các thành phố đại học nói tiếng Anh tốt; Flanders dùng tiếng Hà Lan, Wallonia dùng tiếng Pháp.',
+    languageWork: 'Khá nhiều job Data tiếng Anh tại Tech, SaaS, EU hubs và Data agencies; ngân hàng/bảo hiểm/khách hàng nội địa thường ưu tiên tiếng Pháp hoặc Hà Lan.',
+    flightTitle: 'SGN → Brussels (BRU) · 1 chặng dừng (16–25h)',
+    flightAirlines: 'Qatar Airways (Doha, ~17h10), Cathay Pacific (Hong Kong, ~17h35), Emirates (Dubai, 18h50–24h45), Singapore Airlines (SIN), Vietnam Airlines + Lufthansa.',
+    flightTrains: 'Tàu SNCB từ hầm sân bay BRU: Leuven 13–21 phút · Brussels-Central 18 phút · Ghent 54p–1h03 · Antwerp ~41p (từ Brussels) · Namur ~1h01. Lưu ý phụ phí Diabolo.',
+    leadNote: 'Chuẩn bị Course Descriptions tiếng Anh & kiểm tra hạn bản cứng/xác thực (UHasselt +1 tuần, UAntwerp 31/05/2027).'
+  },
+  NL: {
+    slug: 'netherlands.html',
+    name: 'Hà Lan',
+    flag: '🇳🇱',
+    englishName: 'Netherlands',
+    badgeClass: 'bg-orange-100 text-orange-900 border-orange-200',
+    heroGradient: 'from-orange-950 via-slate-900 to-slate-900',
+    tuitionSummary: '€19,900–€34,200/năm',
+    visaSummary: 'IND 2027: €14,011.68/năm (€1,167.64/th)',
+    postStudyVisa: 'Zoekjaar 1 năm (HSM giảm còn €3,122/th)',
+    juniorSalary: '€39,000–€52,000 gross/năm (~€2,600–€3,200 net/th)',
+    perks: 'Chưa gồm 8% holiday pay (tháng 5). Bẫy 30%→27% ruling từ 01/2027: SV tốt nghiệp tại NL thường KHÔNG đủ điều kiện.',
+    transportTitle: 'Cảnh báo đi lại Non-EEA tại Hà Lan',
+    transportText: 'Sinh viên ngoài EEA diện học tập KHÔNG được hưởng thẻ tàu xe miễn phí DUO. Giải pháp tiết kiệm: mua xe đạp cũ + gói NS Dal Voordeel cho tàu liên tỉnh.',
+    housingTip: 'Khủng hoảng nhà ở nghiêm trọng (~20,200 phòng thiếu). Đăng ký ROOM.nl (~€35), DUWO, SSH ngay khi có thư mời; xác nhận bằng văn bản được đăng ký BSN.',
+    languageDaily: 'Thân thiện tiếng Anh nhất trong 4 nước — sinh hoạt, đi chợ, đại học rất dễ dàng.',
+    languageWork: 'Rất nhiều job Data tiếng Anh (Booking.com, ASML, NXP, Vinted, scale-ups). Tư vấn tài chính & ngân hàng nội địa thường đòi tiếng Hà Lan.',
+    flightTitle: 'SGN → Amsterdam Schiphol (AMS) · 1 chặng dừng (17–22h)',
+    flightAirlines: 'Vietnam Airlines + Lufthansa (qua MUC/FRA), EVA Air (Taipei), Thai Airways (Bangkok), China Eastern/Southern (tiết kiệm hơn).',
+    flightTrains: 'Tàu NS từ Schiphol: Amsterdam Centraal 14–19p · Leiden 15–21p · Rotterdam 25–27p · Utrecht 29p · Delft 37–42p · Tilburg 1h10–1h21 · Eindhoven 1h25.',
+    leadNote: 'Nộp 2 bước bắt buộc: Studielink + cổng riêng trường (OSIRIS/OLAF/MyApplication). Chuẩn bị tiền mặt Escrow IND 2027 & khám lao phổi (TB test) trong 3 tháng đầu.'
+  },
+  DE: {
+    slug: 'germany.html',
+    name: 'Đức',
+    flag: '🇩🇪',
+    englishName: 'Germany',
+    badgeClass: 'bg-slate-200 text-slate-900 border-slate-300',
+    heroGradient: 'from-slate-900 via-zinc-900 to-amber-950',
+    tuitionSummary: '€0 (NRW/HH) · €1,500/kỳ (BW) · €4k–€6.8k/kỳ (TUM)',
+    visaSummary: 'Sperrkonto: €11,904/năm (€992/th)',
+    postStudyVisa: '18 tháng tìm việc + Blue Card (€48,108.60/năm)',
+    juniorSalary: '€45,000–€55,000 gross/năm (~€2,250–€2,750 net/th)',
+    perks: 'Tax Class 1 (~60% rule of thumb); nhiều vị trí Data Engineer/Scientist đạt €61k–€66k gross/năm.',
+    transportTitle: 'Ưu đãi Deutschland-Semesterticket',
+    transportText: '€37.80/tháng (WiSe 2026/27 & SoSe 2027) → €40.08/tháng từ WiSe 2027/28, đi không giới hạn tàu vùng toàn nước Đức (không gồm ICE/IC).',
+    housingTip: 'KTX Studierendenwerk TB €318/tháng (rất khan hiếm); phòng ở ghép WG trung vị €510/tháng (Munich €800–€850). Chia đều phí Rundfunkbeitrag €18.36/tháng.',
+    languageDaily: 'Berlin/Munich ổn; thủ tục hành chính (Anmeldung, Ausländerbehörde, thuê nhà) chủ yếu bằng tiếng Đức.',
+    languageWork: 'Cạnh tranh job tiếng Anh gắt cuối 2026. Tiếng Đức B1–B2 là lợi thế lớn cho Junior Data; C1 thường bắt buộc ở tư vấn, tài chính & Mittelstand.',
+    flightTitle: 'SGN → Frankfurt (FRA) / Munich (MUC) · Có bay thẳng (~13h)',
+    flightAirlines: 'Bay thẳng Vietnam Airlines VN31 (SGN→FRA, ~13h30) & VN33 (SGN→MUC, ~12h55, T2 & T7). 1-stop: Emirates, Thai, Turkish, Qatar, Singapore Airlines.',
+    flightTrains: 'Tàu DB ICE / S-Bahn: FRA→Mannheim 31–35p · Heidelberg 54–60p · Karlsruhe 1h02–1h09 · Aachen 1h28–1h30 · Berlin 4h06–4h33 · MUC→Munich Hbf ~39p.',
+    leadNote: 'Bắt buộc chứng chỉ APS Việt Nam ($250 USD) nộp trước cuối T2 (phỏng vấn T5) hoặc cuối T8 (T11) + VPD qua uni-assist (4–6 tuần) nếu trường yêu cầu.'
+  },
+  FR: {
+    slug: 'france.html',
+    name: 'Pháp',
+    flag: '🇫🇷',
+    englishName: 'France',
+    badgeClass: 'bg-blue-100 text-blue-900 border-blue-200',
+    heroGradient: 'from-blue-950 via-indigo-950 to-slate-900',
+    tuitionSummary: '€3,950/năm (công lập) · €28k–€58.9k (Grandes Écoles)',
+    visaSummary: 'VLS-TS (T12/2026): €10,701/năm (€891.75/th)',
+    postStudyVisa: 'RECE (ex-APS) 12 tháng (>€2,846.02/th gross)',
+    juniorSalary: '€35k–€52k gross/năm (~€2,190–€3,140 net trước thuế)',
+    perks: 'Tốt nghiệp X-HEC / ESCP khởi điểm TB €60k–€63k/năm. Thẻ Talent floor €39,582/năm.',
+    transportTitle: 'Ưu đãi đi lại sinh viên tại Pháp',
+    transportText: 'Paris / Île-de-France: Navigo Imagine R (dưới 26 tuổi) €401.30/năm (~€33.44/tháng, đi trọn Zones 1–5). Lyon TCL 18–25 tuổi: €26–€35/tháng.',
+    housingTip: 'CẢNH BÁO TỪ 01/07/2026: SV ngoài EU tự túc KHÔNG còn tự động nhận trợ cấp thuê nhà CAF/APL. Nên chuẩn bị bảo lãnh Visale (miễn phí 18–30 tuổi) hoặc GarantMe + DossierFacile.',
+    languageDaily: 'Hành chính (Préfecture, ngân hàng, chủ nhà) gần như 100% tiếng Pháp.',
+    languageWork: 'AI labs & scale-ups quốc tế tuyển tiếng Anh (Mistral, Dataiku, Criteo, Meta FAIR). Thực tập/alternance & tập đoàn Pháp thường đòi B2–C1 tiếng Pháp.',
+    flightTitle: 'SGN → Paris (CDG) · Có bay thẳng (~13h10–13h55)',
+    flightAirlines: 'Bay thẳng Vietnam Airlines VN11 (~13h10, bay đêm) & Air France AF253 (~13h55, bay ngày).',
+    flightTrains: 'Tàu RER / TGV từ CDG: Paris trung tâm (RER B ~35–40p) · Massy–Palaiseau/Saclay (TGV 43–49p) · Lille (TGV 49p–1h16) · Lyon Part-Dieu (TGV 1h57–2h09) · Nice (6h29–7h37).',
+    leadNote: 'Lưu ý quy trình Campus France (Études en France VN) song song cổng trường (Dauphine–PSL bắt buộc cả hai!), đóng CVEC €105 & xác thực VLS-TS trên ANEF (€100) trong 3 tháng đầu.'
+  }
+};
+
+function daysUntil(dateStr) {
+  const ref = new Date('2026-12-24T00:00:00');
+  const target = new Date(dateStr + 'T00:00:00');
+  return Math.ceil((target - ref) / (1000 * 60 * 60 * 24));
+}
+

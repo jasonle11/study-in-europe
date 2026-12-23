@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyInEurope — 🇩🇪 Đức (Germany)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f8fafc; color: #0f172a; }
+    .tab-btn { transition: all .18s ease; }
+    .tab-btn.active { background-color: #1e3a8a; color: #fff; }
+    .card-hover { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -6px rgba(15,23,42,.1); border-color: #93c5fd; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .modal-backdrop { background: rgba(15,23,42,.55); backdrop-filter: blur(3px); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-900 via-zinc-900 to-amber-950 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-slate-200 hover:text-white font-semibold">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Về trang tổng hợp Châu Âu
+        </a>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <a href="belgium.html" class="px-2.5 py-1 rounded-full bg-white/10 text-white hover:bg-white/20">🇧🇪 Bỉ</a>
+          <a href="netherlands.html" class="px-2.5 py-1 rounded-full bg-white/10 text-white hover:bg-white/20">🇳🇱 Hà Lan</a>
+          <a href="germany.html" class="px-2.5 py-1 rounded-full bg-white text-slate-900 font-bold">🇩🇪 Đức</a>
+          <a href="france.html" class="px-2.5 py-1 rounded-full bg-white/10 text-white hover:bg-white/20">🇫🇷 Pháp</a>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">🇩🇪 Du học Thạc sĩ Đức (2027–2028)</h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">€0 (NRW/HH) · €1,500/kỳ (BW) · €4k–€6.8k/kỳ (TUM) · Sperrkonto: €11,904/năm · 100% chương trình tiếng Anh</p>
+        </div>
+        <button onclick="openCompareModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs cursor-pointer self-start md:self-auto">
+          <i data-lucide="scale" class="w-3.5 h-3.5"></i> So sánh (<span id="compareCountTop">0</span>/3)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center gap-1.5 py-2.5 overflow-x-auto no-scrollbar">
+        <button data-tab="programs" onclick="switchTab('programs')" class="tab-btn active whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"><i data-lucide="graduation-cap" class="w-4 h-4"></i> Chương trình (100% EN)</button>
+        <button data-tab="guide" onclick="switchTab('guide')" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"><i data-lucide="calendar-clock" class="w-4 h-4"></i> Hạn xin học &amp; Hồ sơ</button>
+        <button data-tab="costs" onclick="switchTab('costs')" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"><i data-lucide="wallet" class="w-4 h-4"></i> Chi phí &amp; Ngôn ngữ</button>
+        <button data-tab="life" onclick="switchTab('life')" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"><i data-lucide="briefcase" class="w-4 h-4"></i> Việc làm &amp; Bay</button>
+        <button data-tab="scholarships" onclick="switchTab('scholarships')" class="tab-btn whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"><i data-lucide="award" class="w-4 h-4"></i> Học bổng (riêng)</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- TAB 1: PROGRAMS -->
+    <section id="tab-programs" class="space-y-5">
+      <div class="grid grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs text-slate-500">Số ngành 100% EN</p>
+          <p id="kpiCount" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs text-slate-500">Hạn xin học sớm nhất</p>
+          <p id="kpiSoonest" class="text-2xl font-extrabold text-blue-800 mt-1">—</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+          <p class="text-xs text-slate-500">Học phí thấp nhất/năm</p>
+          <p id="kpiMinTuition" class="text-2xl font-extrabold text-emerald-700 mt-1">—</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <input id="searchInput" type="text" oninput="renderPrograms()" placeholder="Tìm trường, ngành, thành phố..." class="px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <select id="fieldFilter" onchange="renderPrograms()" class="px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white">
+          <option value="ALL">Mọi nhóm ngành</option>
+          <option value="Data Science">Data Science &amp; AI</option>
+          <option value="Business Analytics">Business Analytics / Eng</option>
+          <option value="Info Systems">Information Systems / Mgmt</option>
+        </select>
+        <select id="gmatFilter" onchange="renderPrograms()" class="px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white">
+          <option value="ALL">GMAT / GRE: Tất cả</option>
+          <option value="none">Không bắt buộc</option>
+          <option value="optional">Tùy chọn / Khuyến khích</option>
+          <option value="required">Bắt buộc</option>
+        </select>
+        <select id="sortSelect" onchange="renderPrograms()" class="px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white">
+          <option value="deadline_asc">Hạn xin học sớm nhất</option>
+          <option value="tuition_asc">Học phí thấp → cao</option>
+          <option value="tuition_desc">Học phí cao → thấp</option>
+        </select>
+      </div>
+
+      <div id="programsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: DEADLINES & CHECKLIST -->
+    <section id="tab-guide" class="hidden space-y-6">
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-xs sm:text-sm text-blue-950 space-y-1">
+        <p class="font-bold">Lưu ý thời gian xử lý trước khi nộp tại Đức</p>
+        <p>Bắt buộc chứng chỉ APS Việt Nam ($250 USD) nộp trước cuối T2 (phỏng vấn T5) hoặc cuối T8 (T11) + VPD qua uni-assist (4–6 tuần) nếu trường yêu cầu.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+        <h2 class="text-base font-bold text-slate-900 mb-3">Bảng hạn nộp hồ sơ xin học tại Đức (2027–2028)</h2>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[650px]">
+          <thead>
+            <tr class="border-b border-slate-200 text-xs uppercase text-slate-500">
+              <th class="py-2 px-3">Trường</th>
+              <th class="py-2 px-3">Chương trình (100% EN)</th>
+              <th class="py-2 px-3">Hạn xin học</th>
+              <th class="py-2 px-3">Còn lại</th>
+              <th class="py-2 px-3">Link chính thức</th>
+            </tr>
+          </thead>
+          <tbody id="deadlineTableBody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Checklist hồ sơ xin học tại Đức</h2>
+            <p class="text-xs text-slate-500">Tự động lưu trên trình duyệt của bạn.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-28 bg-slate-100 rounded-full h-2.5 overflow-hidden"><div id="checklistProgressBar" class="bg-blue-700 h-2.5 rounded-full" style="width:0%"></div></div>
+            <span id="checklistProgressText" class="text-xs font-bold text-blue-900">0/0</span>
+            <button onclick="resetChecklist()" class="text-[11px] text-slate-500 underline cursor-pointer">Đặt lại</button>
+          </div>
+        </div>
+        <div id="checklistContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COSTS & LANGUAGE -->
+    <section id="tab-costs" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h2 class="text-base font-bold text-slate-900">Máy tính chi phí tại Đức</h2>
+          <p class="text-xs text-slate-500">Mặc định chọn <strong>ở ghép (dùng chung bếp &amp; WC)</strong>.</p>
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Loại thành phố</label>
+            <select id="calcCity" onchange="updateCalculator()" class="w-full mt-1 px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white">
+              <option value="major">Thành phố lớn / đắt đỏ</option>
+              <option value="mid" selected>Thành phố ĐH vừa</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Vai trò</label>
+            <select id="calcRole" onchange="updateCalculator()" class="w-full mt-1 px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white">
+              <option value="student">Sinh viên Thạc sĩ</option>
+              <option value="junior" selected>Junior Data đi làm</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Nhà ở</label>
+            <select id="calcHousing" onchange="updateCalculator()" class="w-full mt-1 px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white">
+              <option value="shared" selected>Ở ghép (dùng chung bếp &amp; WC)</option>
+              <option value="private">Ở riêng (Studio / 1PN)</option>
+            </select>
+          </div>
+        </div>
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div id="calcOutput" class="space-y-3"></div>
+          <div class="relative h-64"><canvas id="costChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+          <h3 class="font-bold text-slate-900">Ưu đãi Deutschland-Semesterticket</h3>
+          <p class="text-slate-600">€37.80/tháng (WiSe 2026/27 & SoSe 2027) → €40.08/tháng từ WiSe 2027/28, đi không giới hạn tàu vùng toàn nước Đức (không gồm ICE/IC).</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+          <h3 class="font-bold text-slate-900">Lưu ý nhà ở tại Đức</h3>
+          <p class="text-slate-600">KTX Studierendenwerk TB €318/tháng (khan hiếm); phòng ở ghép WG trung vị €510/tháng (Munich €800–€850). Chia phí Rundfunkbeitrag €18.36/tháng.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+          <h3 class="font-bold text-slate-900">Ngôn ngữ trong đời sống</h3>
+          <p class="text-slate-600">Berlin/Munich ổn; thủ tục hành chính (Anmeldung, Ausländerbehörde, thuê nhà) chủ yếu bằng tiếng Đức.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-1.5">
+          <h3 class="font-bold text-slate-900">Ngôn ngữ khi xin job Data</h3>
+          <p class="text-slate-600">Cạnh tranh job tiếng Anh gắt cuối 2026. Tiếng Đức B1–B2 là lợi thế lớn cho Junior Data; C1 thường bắt buộc ở tư vấn, tài chính & Mittelstand.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIFE, CAREERS & FLIGHTS -->
+    <section id="tab-life" class="hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
+          <p class="text-xs font-bold uppercase text-blue-800">Lương Junior Data &amp; Visa sau TN</p>
+          <p class="font-bold text-slate-900">€45,000–€55,000 gross/năm (~€2,250–€2,750 net/th)</p>
+          <p class="text-xs text-slate-600"><strong>Visa tìm việc:</strong> 18 tháng tìm việc + Blue Card 2027 (€48,108.60)</p>
+          <p class="text-xs text-slate-600"><strong>Lưu ý phúc lợi/thuế:</strong> Tax Class 1 (~60%); nhiều vị trí Data Engineer/Scientist đạt €61k–€66k gross/năm.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-1.5">
+          <p class="text-xs font-bold uppercase text-emerald-800">SGN → Frankfurt (FRA) / Munich (MUC) · Có bay thẳng (~13h)</p>
+          <p class="text-xs text-slate-700"><strong>Hãng bay:</strong> Bay thẳng Vietnam Airlines VN31 (FRA, ~13h30) & VN33 (MUC, ~12h55, T2 & T7). 1-stop: Emirates, Thai, Turkish, Qatar, SQ.</p>
+          <p class="text-xs text-slate-700"><strong>Tàu từ sân bay:</strong> DB ICE/S-Bahn: FRA→Mannheim 31–35p · Heidelberg 54–60p · Karlsruhe 1h02–1h09 · Aachen 1h28–1h30 · Berlin 4h06–4h33 · MUC→Munich Hbf ~39p.</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-slate-900">Doanh nghiệp tuyển Data tại Đức</h2>
+          <div class="flex gap-2">
+            <select id="compSector" onchange="renderCompanies()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white">
+              <option value="ALL">Mọi lĩnh vực</option>
+              <option value="Finance">Tài chính / Ngân hàng</option>
+              <option value="Consulting">Tư vấn &amp; Data Agencies</option>
+              <option value="Tech">Tech, SaaS, AI &amp; Bán dẫn</option>
+              <option value="Retail">Bán lẻ / Luxury / FMCG</option>
+              <option value="Industrial">Dược / Năng lượng / Logistics</option>
+            </select>
+            <select id="compScale" onchange="renderCompanies()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white">
+              <option value="ALL">Enterprise &amp; Startup</option>
+              <option value="Enterprise">Enterprise</option>
+              <option value="Startup">Startup / Scale-up</option>
+            </select>
+          </div>
+        </div>
+        <div id="companiesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SCHOLARSHIPS (SEPARATE) -->
+    <section id="tab-scholarships" class="hidden space-y-4">
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-950">
+        <strong>Lưu ý:</strong> Học bổng tại Đức được tách riêng hoàn toàn khỏi hạn xin học thông thường (cập nhật 24/12/2026).
+      </div>
+      <div id="scholarshipsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'detailModal')">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200"><div id="detailModalContent" class="p-5 sm:p-6 space-y-4"></div></div>
+  </div>
+  <div id="compareModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'compareModal')">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200"><div id="compareModalContent" class="p-5 sm:p-6 space-y-4"></div></div>
+  </div>
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>window.COUNTRY_CODE = 'DE';</script>
+  <script src="assets/data.js"></script>
+  <script src="assets/country.js"></script>
+</body>
+</html>
