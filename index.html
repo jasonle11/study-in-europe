@@ -153,21 +153,32 @@
 
     <!-- Separate Scholarships Section -->
     <section id="scholarships" class="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
           <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
             <i data-lucide="award" class="w-5 h-5 text-amber-500"></i>
             Học bổng
+            <span id="scholCount" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900"></span>
           </h2>
           <p class="text-xs text-slate-500">Theo dõi riêng các chương trình học bổng và trạng thái cập nhật đến 27/12/2026.</p>
         </div>
-        <select id="scholFilter" onchange="renderHubScholarships()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
-          <option value="ALL">Tất cả 4 quốc gia</option>
-          <option value="BE">🇧🇪 Bỉ</option>
-          <option value="NL">🇳🇱 Hà Lan</option>
-          <option value="DE">🇩🇪 Đức</option>
-          <option value="FR">🇫🇷 Pháp</option>
-        </select>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="scholSearch" type="search" oninput="renderHubScholarships()" placeholder="Tìm tên, mức hỗ trợ..." class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-amber-300" />
+          <select id="scholFilter" onchange="renderHubScholarships()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
+            <option value="ALL">Tất cả 4 quốc gia</option>
+            <option value="BE">🇧🇪 Bỉ</option>
+            <option value="NL">🇳🇱 Hà Lan</option>
+            <option value="DE">🇩🇪 Đức</option>
+            <option value="FR">🇫🇷 Pháp</option>
+          </select>
+          <select id="scholStatusFilter" onchange="renderHubScholarships()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
+            <option value="ALL">Tất cả trạng thái</option>
+            <option value="urgent">Sắp đóng</option>
+            <option value="upcoming">Còn hạn</option>
+            <option value="closed">Đã đóng</option>
+          </select>
+          <button id="scholResetBtn" type="button" onclick="resetScholFilters()" class="hidden px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 border border-slate-200 rounded-lg bg-slate-50 hover:bg-slate-100 transition">Xóa lọc</button>
+        </div>
       </div>
       <div id="hubScholarshipsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
@@ -235,9 +246,32 @@
       }).join('');
     }
 
+    function resetScholFilters() {
+      document.getElementById('scholSearch').value = '';
+      document.getElementById('scholFilter').value = 'ALL';
+      document.getElementById('scholStatusFilter').value = 'ALL';
+      renderHubScholarships();
+    }
+
     function renderHubScholarships() {
+      const q = document.getElementById('scholSearch').value.trim().toLowerCase();
       const c = document.getElementById('scholFilter').value;
-      const list = SCHOLARSHIPS.filter(s => c === 'ALL' || s.country === c);
+      const st = document.getElementById('scholStatusFilter').value;
+      const list = SCHOLARSHIPS.filter(s => {
+        const matchCountry = c === 'ALL' || s.country === c;
+        const matchStatus = st === 'ALL' || s.status === st;
+        const matchQuery = !q || [s.name, s.deadline, s.amount, s.note].join(' ').toLowerCase().includes(q);
+        return matchCountry && matchStatus && matchQuery;
+      });
+      document.getElementById('scholCount').textContent = `${list.length}/${SCHOLARSHIPS.length}`;
+      document.getElementById('scholResetBtn').classList.toggle('hidden', !(q || c !== 'ALL' || st !== 'ALL'));
+      if (!list.length) {
+        document.getElementById('hubScholarshipsGrid').innerHTML = `
+          <div class="col-span-full text-center py-8 text-xs text-slate-500 border border-dashed border-slate-200 rounded-xl">
+            Không tìm thấy học bổng phù hợp với bộ lọc hiện tại.
+          </div>`;
+        return;
+      }
       document.getElementById('hubScholarshipsGrid').innerHTML = list.map(s => {
         const d = COUNTRY_DETAILS[s.country];
         const stBadge = s.status === 'closed' ? '<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">ĐÃ ĐÓNG</span>'
@@ -252,6 +286,7 @@
             <p class="text-xs font-bold text-slate-900">${s.name}</p>
             <p class="text-[11px] text-blue-900 font-semibold">Hạn: ${s.deadline}</p>
             <p class="text-[11px] text-slate-600">${s.amount}</p>
+            ${s.note ? `<p class="text-[11px] text-slate-500 pt-1 border-t border-slate-200/70">${s.note}</p>` : ''}
           </div>`;
       }).join('');
     }
