@@ -76,10 +76,10 @@
         <tbody class="divide-y divide-slate-100 text-slate-700">
           <tr>
             <td class="py-2.5 px-3 font-semibold">Học phí Non-EEA/năm</td>
-            <td class="py-2.5 px-3">~€3,600–€7,400</td>
+            <td class="py-2.5 px-3">~€3,600–€9,493</td>
             <td class="py-2.5 px-3">€19,900–€34,200</td>
-            <td class="py-2.5 px-3">€0 (NRW/HH) · €1,500/kỳ (BW) · €4k–€6.8k/kỳ (TUM)</td>
-            <td class="py-2.5 px-3">€3,950 (công lập) · €28k–€58.9k (Grandes Écoles)</td>
+            <td class="py-2.5 px-3">€0 (RWTH/HH/LMU) · €1,500/kỳ (BW) · €4k–€6.9k/kỳ (TUM)</td>
+            <td class="py-2.5 px-3">€3,950 (công lập) · €28.2k–€58.9k (Grandes Écoles)</td>
           </tr>
           <tr>
             <td class="py-2.5 px-3 font-semibold">CMTC Visa / năm</td>
@@ -125,7 +125,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h2 class="text-base font-bold text-slate-900">Lịch nộp hồ sơ sắp tới (2027–2028)</h2>
-          <p class="text-xs text-slate-500">Tổng hợp 10 mốc nộp hồ sơ nhập học sớm nhất (chương trình 100% tiếng Anh, tính từ 24/12/2026).</p>
+          <p class="text-xs text-slate-500">Tổng hợp 10 mốc nộp hồ sơ nhập học sớm nhất (chương trình 100% tiếng Anh, đếm ngược tự động theo ngày hiện tại).</p>
         </div>
         <select id="deadlineCountryFilter" onchange="renderUrgentDeadlines()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
           <option value="ALL">Tất cả 4 quốc gia</option>
@@ -159,7 +159,7 @@
             <i data-lucide="award" class="w-5 h-5 text-amber-500"></i>
             Học bổng
           </h2>
-          <p class="text-xs text-slate-500">Theo dõi riêng các chương trình học bổng và trạng thái tính đến 24/12/2026.</p>
+          <p class="text-xs text-slate-500">Theo dõi riêng các chương trình học bổng và trạng thái cập nhật đến 27/12/2026.</p>
         </div>
         <select id="scholFilter" onchange="renderHubScholarships()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
           <option value="ALL">Tất cả 4 quốc gia</option>
@@ -263,7 +263,7 @@
           labels: ['🇧🇪 Bỉ', '🇳🇱 Hà Lan', '🇩🇪 Đức', '🇫🇷 Pháp (Công lập)', '🇫🇷 Pháp (Grandes Écoles)'],
           datasets: [
             { label: 'Chứng minh tài chính Visa / năm (€)', data: [10800, 14012, 11904, 10701, 10701], backgroundColor: 'rgba(30,58,138,.85)', borderRadius: 6 },
-            { label: 'Học phí Non-EEA tham chiếu / năm (€)', data: [6200, 25500, 3388, 4055, 29300], backgroundColor: 'rgba(245,158,11,.85)', borderRadius: 6 }
+            { label: 'Học phí Non-EEA tham chiếu / năm (€)', data: [7400, 26100, 3388, 4055, 29900], backgroundColor: 'rgba(245,158,11,.85)', borderRadius: 6 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => '€' + (v / 1000) + 'k' } } } }
