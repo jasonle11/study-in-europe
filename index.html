@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyInEurope — Tổng quan 4 quốc gia (Bỉ · Hà Lan · Đức · Pháp)</title>
+  <title>StudyInEurope — Tổng quan 5 quốc gia (Bỉ · Hà Lan · Đức · Pháp · Thụy Điển)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -25,7 +25,7 @@
             <i data-lucide="compass" class="w-3.5 h-3.5"></i> Kỳ nhập học 2027–2028 · 100% tiếng Anh
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">StudyInEurope</h1>
-          <p class="text-sm text-slate-300 max-w-2xl">Trang tổng hợp so sánh nhanh <strong>Bỉ, Hà Lan, Đức và Pháp</strong> cho bậc Thạc sĩ ngành Data Science &amp; Business Analytics. Bấm vào từng quốc gia để mở trang chi tiết riêng.</p>
+          <p class="text-sm text-slate-300 max-w-2xl">Trang tổng hợp so sánh nhanh <strong>Bỉ, Hà Lan, Đức, Pháp và Thụy Điển</strong> cho bậc Thạc sĩ ngành Data Science &amp; Business Analytics. Bấm vào từng quốc gia để mở trang chi tiết riêng.</p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs">
           <a href="#deadlines" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 font-semibold transition">Lịch nộp hồ sơ</a>
@@ -41,16 +41,16 @@
     <section class="space-y-4">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <h2 class="text-lg font-bold text-slate-900">Chọn quốc gia để xem trang chi tiết riêng</h2>
-        <span class="text-xs text-slate-500">Tổng cộng 28 chương trình 100% tiếng Anh</span>
+        <span class="text-xs text-slate-500">Tổng cộng 33 chương trình 100% tiếng Anh</span>
       </div>
-      <div id="countryCards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+      <div id="countryCards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4"></div>
     </section>
 
     <!-- Comparison Chart -->
     <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
         <div>
-          <h2 class="text-base font-bold text-slate-900">So sánh nhanh 4 quốc gia (EUR)</h2>
+          <h2 class="text-base font-bold text-slate-900">So sánh nhanh 5 quốc gia (EUR)</h2>
           <p class="text-xs text-slate-500">Chứng minh tài chính Visa/năm so với học phí Non-EEA tham chiếu/năm và lương Junior Data Net/tháng.</p>
         </div>
         <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Cập nhật T12/2026</span>
@@ -62,7 +62,7 @@
 
     <!-- Side-by-side Country Matrix -->
     <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
-      <h2 class="text-base font-bold text-slate-900 mb-3">Bảng đối chiếu nhanh 4 quốc gia</h2>
+      <h2 class="text-base font-bold text-slate-900 mb-3">Bảng đối chiếu nhanh 5 quốc gia</h2>
       <table class="w-full text-xs sm:text-sm text-left border-collapse min-w-[760px]">
         <thead>
           <tr class="border-b-2 border-slate-200 text-xs uppercase text-slate-500">
@@ -71,6 +71,7 @@
             <th class="py-2.5 px-3">🇳🇱 Hà Lan</th>
             <th class="py-2.5 px-3">🇩🇪 Đức</th>
             <th class="py-2.5 px-3">🇫🇷 Pháp</th>
+            <th class="py-2.5 px-3">🇸🇪 Thụy Điển</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100 text-slate-700">
@@ -80,6 +81,7 @@
             <td class="py-2.5 px-3">€19,900–€34,200</td>
             <td class="py-2.5 px-3">€0 (RWTH/HH/LMU) · €1,500/kỳ (BW) · €4k–€6.9k/kỳ (TUM)</td>
             <td class="py-2.5 px-3">€3,950 (công lập) · €28.2k–€58.9k (Grandes Écoles)</td>
+            <td class="py-2.5 px-3">SEK 150k–385k tổng (~€12.3k–€17.5k/năm)</td>
           </tr>
           <tr>
             <td class="py-2.5 px-3 font-semibold">CMTC Visa / năm</td>
@@ -87,6 +89,7 @@
             <td class="py-2.5 px-3"><strong>€14,011.68</strong> (IND 2027)</td>
             <td class="py-2.5 px-3"><strong>€11,904</strong> (Sperrkonto)</td>
             <td class="py-2.5 px-3"><strong>€10,701</strong> (VLS-TS T12/2026)</td>
+            <td class="py-2.5 px-3"><strong>SEK 10,656/th</strong> (~€11,625/năm)</td>
           </tr>
           <tr>
             <td class="py-2.5 px-3 font-semibold">Lương Junior Data Net</td>
@@ -94,6 +97,7 @@
             <td class="py-2.5 px-3">~€2,600–€3,200 (chưa gồm 8%)</td>
             <td class="py-2.5 px-3">~€2,250–€2,750 (Tax Class 1)</td>
             <td class="py-2.5 px-3">~€2,190–€3,140 (trước thuế TNCN)</td>
+            <td class="py-2.5 px-3">~€2,300–€3,000 (SEK 35k–45k gross)</td>
           </tr>
           <tr>
             <td class="py-2.5 px-3 font-semibold">Visa tìm việc sau TN</td>
@@ -101,6 +105,7 @@
             <td class="py-2.5 px-3">Zoekjaar 1 năm</td>
             <td class="py-2.5 px-3"><strong>18 tháng</strong> + Blue Card</td>
             <td class="py-2.5 px-3">RECE 12 tháng</td>
+            <td class="py-2.5 px-3">12 tháng tìm việc / mở công ty</td>
           </tr>
           <tr>
             <td class="py-2.5 px-3 font-semibold">Bẫy lớn nhất cần nhớ</td>
@@ -108,6 +113,7 @@
             <td class="py-2.5 px-3">Thiếu nhà ở; không có vé tàu DUO; bẫy 27% ruling</td>
             <td class="py-2.5 px-3">APS Việt Nam (3–6 tháng); cần tiếng Đức B1–C1</td>
             <td class="py-2.5 px-3">Campus France song song; hết CAF/APL tự động từ 07/2026</td>
+            <td class="py-2.5 px-3">Hạn sớm 15/01; làm thêm tối đa 15h/tuần (từ 06/2026)</td>
           </tr>
           <tr>
             <td class="py-2.5 px-3 font-semibold">Trang chi tiết</td>
@@ -115,6 +121,7 @@
             <td class="py-2.5 px-3"><a href="netherlands.html" class="font-bold text-blue-700 hover:underline">Xem Hà Lan →</a></td>
             <td class="py-2.5 px-3"><a href="germany.html" class="font-bold text-blue-700 hover:underline">Xem Đức →</a></td>
             <td class="py-2.5 px-3"><a href="france.html" class="font-bold text-blue-700 hover:underline">Xem Pháp →</a></td>
+            <td class="py-2.5 px-3"><a href="sweden.html" class="font-bold text-blue-700 hover:underline">Xem Thụy Điển →</a></td>
           </tr>
         </tbody>
       </table>
@@ -128,11 +135,12 @@
           <p class="text-xs text-slate-500">Tổng hợp 10 mốc nộp hồ sơ nhập học sớm nhất (chương trình 100% tiếng Anh, đếm ngược tự động theo ngày hiện tại).</p>
         </div>
         <select id="deadlineCountryFilter" onchange="renderUrgentDeadlines()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
-          <option value="ALL">Tất cả 4 quốc gia</option>
+          <option value="ALL">Tất cả 5 quốc gia</option>
           <option value="BE">🇧🇪 Bỉ</option>
           <option value="NL">🇳🇱 Hà Lan</option>
           <option value="DE">🇩🇪 Đức</option>
           <option value="FR">🇫🇷 Pháp</option>
+          <option value="SE">🇸🇪 Thụy Điển</option>
         </select>
       </div>
       <div class="overflow-x-auto">
@@ -165,11 +173,12 @@
         <div class="flex flex-wrap items-center gap-2">
           <input id="scholSearch" type="search" oninput="renderHubScholarships()" placeholder="Tìm tên, mức hỗ trợ..." class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium w-full sm:w-48 focus:outline-none focus:ring-2 focus:ring-amber-300" />
           <select id="scholFilter" onchange="renderHubScholarships()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
-            <option value="ALL">Tất cả 4 quốc gia</option>
+            <option value="ALL">Tất cả 5 quốc gia</option>
             <option value="BE">🇧🇪 Bỉ</option>
             <option value="NL">🇳🇱 Hà Lan</option>
             <option value="DE">🇩🇪 Đức</option>
             <option value="FR">🇫🇷 Pháp</option>
+            <option value="SE">🇸🇪 Thụy Điển</option>
           </select>
           <select id="scholStatusFilter" onchange="renderHubScholarships()" class="px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white font-medium">
             <option value="ALL">Tất cả trạng thái</option>
@@ -187,7 +196,7 @@
 
   <footer class="bg-white border-t border-slate-200 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>StudyInEurope — Dự án cá nhân tổng hợp dữ liệu du học Bỉ, Hà Lan, Đức, Pháp (T12/2026).</p>
+      <p>StudyInEurope — Dự án cá nhân tổng hợp dữ liệu du học Bỉ, Hà Lan, Đức, Pháp, Thụy Điển (T12/2026).</p>
       <p>Luôn kiểm tra lại hạn nộp &amp; học phí chính thức trên website trường.</p>
     </div>
   </footer>
@@ -195,7 +204,7 @@
   <script src="assets/data.js"></script>
   <script>
     function renderCountryCards() {
-      const codes = ['BE', 'NL', 'DE', 'FR'];
+      const codes = ['BE', 'NL', 'DE', 'FR', 'SE'];
       document.getElementById('countryCards').innerHTML = codes.map(code => {
         const d = COUNTRY_DETAILS[code];
         const progs = PROGRAMS.filter(p => p.country === code);
@@ -295,10 +304,10 @@
       new Chart(document.getElementById('overviewChart'), {
         type: 'bar',
         data: {
-          labels: ['🇧🇪 Bỉ', '🇳🇱 Hà Lan', '🇩🇪 Đức', '🇫🇷 Pháp (Công lập)', '🇫🇷 Pháp (Grandes Écoles)'],
+          labels: ['🇧🇪 Bỉ', '🇳🇱 Hà Lan', '🇩🇪 Đức', '🇫🇷 Pháp (Công lập)', '🇫🇷 Pháp (Grandes Écoles)', '🇸🇪 Thụy Điển'],
           datasets: [
-            { label: 'Chứng minh tài chính Visa / năm (€)', data: [10800, 14012, 11904, 10701, 10701], backgroundColor: 'rgba(30,58,138,.85)', borderRadius: 6 },
-            { label: 'Học phí Non-EEA tham chiếu / năm (€)', data: [7400, 26100, 3388, 4055, 29900], backgroundColor: 'rgba(245,158,11,.85)', borderRadius: 6 }
+            { label: 'Chứng minh tài chính Visa / năm (€)', data: [10800, 14012, 11904, 10701, 10701, 11625], backgroundColor: 'rgba(30,58,138,.85)', borderRadius: 6 },
+            { label: 'Học phí Non-EEA tham chiếu / năm (€)', data: [7400, 26100, 3388, 4055, 29900, 14864], backgroundColor: 'rgba(245,158,11,.85)', borderRadius: 6 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => '€' + (v / 1000) + 'k' } } } }

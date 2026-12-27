@@ -2,7 +2,8 @@ const COUNTRY_META = {
   BE: { name: 'Bỉ', flag: '🇧🇪', badgeClass: 'badge-be' },
   NL: { name: 'Hà Lan', flag: '🇳🇱', badgeClass: 'badge-nl' },
   DE: { name: 'Đức', flag: '🇩🇪', badgeClass: 'badge-de' },
-  FR: { name: 'Pháp', flag: '🇫🇷', badgeClass: 'badge-fr' }
+  FR: { name: 'Pháp', flag: '🇫🇷', badgeClass: 'badge-fr' },
+  SE: { name: 'Thụy Điển', flag: '🇸🇪', badgeClass: 'badge-se' }
 };
 
 const PROGRAMS = [
@@ -404,6 +405,78 @@ const PROGRAMS = [
     deadline: '2027-02-01', deadlineLabel: 'EEF VN ~01/02 · PSL S1: 26/03–07/06',
     scholarship: 'Eiffel + xin miễn giảm học phí công lập',
     url: 'https://dauphine.psl.eu/en/training/masters-degrees/applications-and-admissions-for-master/artificial-intelligence-systems-data-iasd-masters-year-2'
+  },
+
+  // --- SWEDEN (5 programs, quy đổi tham chiếu ~11 SEK = 1 EUR) ---
+  {
+    id: 'se-kth-ml', country: 'SE', univ: 'KTH Royal Institute of Technology', city: 'Stockholm',
+    name: 'MSc Machine Learning', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 17500, tuitionLabel: 'SEK 385,000 tổng (~€17,500/năm*)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Nộp qua UniversityAdmissions.se (phí đơn SEK 900/kỳ cho tối đa 4 nguyện vọng). Hạn nộp giấy tờ & phí: 01/02/2027. *Một nguồn tổng hợp ghi SEK 342,000 cho đa số MSc tại KTH; trang ngành ML chính thức ghi SEK 385,000.',
+    english: 'English 6 (IELTS 6.5, band ≥ 5.5 / TOEFL iBT 90)',
+    prereq: 'BSc CS/Math/Electrical Eng có nền tảng Đại số tuyến tính, Giải tích, Xác suất & Lập trình.',
+    lor: 'Nên chuẩn bị 2 thư giới thiệu cho học bổng SI / KTH.',
+    deadline: '2027-01-15', deadlineLabel: '15/01/2027 (giấy tờ/phí: 01/02)',
+    scholarship: 'SISGP (08–24/02/2027) / KTH Scholarship (miễn học phí)',
+    url: 'https://www.kth.se/en/studies/master/machine-learning/fees-machine-learning-1.909974'
+  },
+  {
+    id: 'se-chalmers-dsai', country: 'SE', univ: 'Chalmers University of Technology', city: 'Gothenburg',
+    name: 'MSc Data Science and AI', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 17273, tuitionLabel: 'SEK 95,000/kỳ (~€17,273/năm, 2027–28)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Chalmers tăng học phí 2027/28 từ SEK 80,000 lên SEK 95,000/kỳ (tổng SEK 380,000 cho 2 năm). Nộp qua UniversityAdmissions.se (phí SEK 900).',
+    english: 'English 6 (IELTS 6.5, band ≥ 5.5 / TOEFL iBT 90)',
+    prereq: '≥30 ECTS Toán (Multivariable Analysis, Linear Algebra, Math Stats), ≥7.5 ECTS Lập trình, ≥7.5 ECTS DSA.',
+    lor: 'Kiểm tra biểu mẫu trên trang ngành Chalmers.',
+    deadline: '2027-01-15', deadlineLabel: '15/01/2027 (giấy tờ/phí: 01/02)',
+    scholarship: 'SISGP (08–24/02/2027) / Chalmers IPOET (75% học phí)',
+    url: 'https://www.chalmers.se/en/education/application-and-admission/tuition-fees/'
+  },
+  {
+    id: 'se-uu-ds', country: 'SE', univ: 'Uppsala University', city: 'Uppsala',
+    name: 'MSc Data Science', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 13636, tuitionLabel: 'SEK 300,000 tổng (~€13,636/năm)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Đợt đóng đầu tiên SEK 75,000. Nộp qua UniversityAdmissions.se (phí SEK 900/kỳ). Hạn nộp tài liệu & phí: 01/02/2027.',
+    english: 'English 6 (IELTS 6.5, band ≥ 5.5 / TOEFL iBT 90)',
+    prereq: 'BSc liên quan CS/Toán/Thống kê/Data Science có lập trình & xác suất.',
+    lor: 'Cần cho học bổng SI / Uppsala Global.',
+    deadline: '2027-01-15', deadlineLabel: '15/01/2027 (giấy tờ/phí: 01/02)',
+    scholarship: 'SISGP (08–24/02/2027) / Uppsala Global Scholarship',
+    url: 'https://www.universityadmissions.se/en/key-dates-and-deadlines/autumn-semester-dates/'
+  },
+  {
+    id: 'se-lund-dabe', country: 'SE', univ: 'Lund University', city: 'Lund',
+    name: 'MSc Data Analytics & Business Economics', field: 'Business Analytics',
+    bgType: 'biz_tech', duration: 1, durationLabel: '1 năm (60 ECTS)',
+    tuition: 13636, tuitionLabel: 'SEK 150,000 trọn khóa (~€13,636)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Học phí đợt 1: SEK 75,000. Khai giảng 30/08/2027 – 04/06/2028. Nộp qua UniversityAdmissions.se.',
+    english: 'English 6 (IELTS 6.5, band ≥ 5.5 / TOEFL iBT 90)',
+    prereq: 'BSc Kinh tế, Kinh doanh, Thống kê hoặc ngành định lượng liên quan.',
+    lor: 'Không bắt buộc ở hồ sơ cơ bản (nên có cho SISGP).',
+    deadline: '2027-01-15', deadlineLabel: '15/01/2027 (giấy tờ/phí: 01/02)',
+    scholarship: 'SISGP (08–24/02/2027) / Lund Global Scholarship',
+    url: 'https://www.lunduniversity.lu.se/study/data-analytics-and-business-economics-masters-programme-EAGDA'
+  },
+  {
+    id: 'se-su-dsda', country: 'SE', univ: 'Stockholm University', city: 'Stockholm',
+    name: 'MSc Data Science, Statistics & Decision Analysis', field: 'Data Science',
+    bgType: 'cs_math', duration: 2, durationLabel: '2 năm (120 ECTS)',
+    tuition: 12273, tuitionLabel: 'SEK 270,000 tổng (~€12,273/năm)',
+    gmatStatus: 'none', gmatLabel: 'Không bắt buộc',
+    gmatDetail: 'Đợt đóng đầu tiên SEK 67,500. Xét điểm môn học, motivation letter & độ liên quan ngành. Nộp qua UniversityAdmissions.se.',
+    english: 'English 6 (IELTS 6.5, band ≥ 5.5 / TOEFL iBT 90)',
+    prereq: 'BSc CS/System Sciences/Thống kê/Toán + thư động lực.',
+    lor: 'Không bắt buộc ở hồ sơ cơ bản.',
+    deadline: '2027-01-15', deadlineLabel: '15/01/2027 (giấy tờ/phí: 01/02)',
+    scholarship: 'SISGP (08–24/02/2027) / Stockholm Univ. Scholarship',
+    url: 'https://www.su.se/english/education/course-catalogue/sd/sdsbo'
   }
 ];
 
@@ -431,12 +504,18 @@ const COMPANIES = [
   { country: 'FR', sector: 'Consulting', enterprise: ['BCG', 'Capgemini Invent', 'Deloitte', 'KPMG France', 'Sogeti', 'IBM Interactive'], startup: ['Magellan Consulting', 'Eulidia', 'Ekimetrics', 'Artefact'] },
   { country: 'FR', sector: 'Tech', enterprise: ['Meta FAIR Paris'], startup: ['Mistral AI', 'Dataiku', 'Criteo', 'BlaBlaCar', 'Deezer', 'Doctolib', 'Contentsquare'] },
   { country: 'FR', sector: 'Retail', enterprise: ["L'Oréal", 'Procter & Gamble', 'LVMH', 'Kering', 'Carrefour', 'Danone'], startup: ['Back Market', 'Vestiaire Collective', 'Mirakl'] },
-  { country: 'FR', sector: 'Industrial', enterprise: ['TotalEnergies', 'Engie', 'Airbus', 'CMA-CGM', 'Sanofi', 'SNCF'], startup: ['Exotec', 'Verkor', 'Owkin'] }
+  { country: 'FR', sector: 'Industrial', enterprise: ['TotalEnergies', 'Engie', 'Airbus', 'CMA-CGM', 'Sanofi', 'SNCF'], startup: ['Exotec', 'Verkor', 'Owkin'] },
+  // Sweden
+  { country: 'SE', sector: 'Finance', enterprise: ['SEB', 'Swedbank', 'Handelsbanken', 'Nordea', 'Skandia'], startup: ['Klarna', 'Trustly', 'Tink', 'Anyfin'] },
+  { country: 'SE', sector: 'Consulting', enterprise: ['McKinsey Stockholm', 'BCG Stockholm', 'Deloitte', 'PwC', 'EY', 'Capgemini', 'CGI'], startup: ['Knowit', 'Combitech', 'Etraveli Tech'] },
+  { country: 'SE', sector: 'Tech', enterprise: ['Spotify', 'Ericsson', 'Axis Communications', 'King', 'Microsoft Sweden'], startup: ['Truecaller', 'Lovable', 'Sana Labs', 'Legora', 'Kry'] },
+  { country: 'SE', sector: 'Retail', enterprise: ['IKEA / Ingka Group', 'H&M Group', 'ICA Gruppen', 'Electrolux'], startup: ['Oatly', 'Mathem', 'Sellpy'] },
+  { country: 'SE', sector: 'Industrial', enterprise: ['Volvo Group', 'Volvo Cars', 'Scania', 'AstraZeneca', 'Atlas Copco', 'Sandvik'], startup: ['Einride', 'Polestar', 'Heart Aerospace'] }
 ];
 
 const CHECKLIST_GROUPS = [
   {
-    title: '1. Hồ sơ chung (tất cả 4 nước)',
+    title: '1. Hồ sơ chung (tất cả 5 nước)',
     items: [
       { id: 'c-passport', text: 'Hộ chiếu bản scan màu còn hạn dài' },
       { id: 'c-cv', text: 'CV học thuật / công việc 1–2 trang tiếng Anh (làm rõ đồ án Data, Toán/Thống kê, code)' },
@@ -475,6 +554,15 @@ const CHECKLIST_GROUPS = [
       { id: 'fr-3', text: 'Lập hồ sơ bảo lãnh thuê nhà Visale (miễn phí 18–30 tuổi) hoặc GarantMe + DossierFacile' },
       { id: 'fr-4', text: 'Đóng CVEC (€105) trước khi nhập học & xác thực VLS-TS trên ANEF (€100) trong 3 tháng đầu' }
     ]
+  },
+  {
+    title: '5. Bẫy & giấy tờ riêng: 🇸🇪 Thụy Điển',
+    items: [
+      { id: 'se-1', text: 'Nộp qua UniversityAdmissions.se trước 15/01/2027 (chọn tối đa 4 nguyện vọng và xếp thứ tự ưu tiên)' },
+      { id: 'se-2', text: 'Thanh toán lệ phí xét đơn SEK 900 & upload đủ giấy tờ trước 01/02/2027' },
+      { id: 'se-3', text: 'Chứng minh tài chính Migrationsverket: SEK 10,656/tháng (≈€11,625/năm) + đóng đợt học phí đầu trước khi xin visa' },
+      { id: 'se-4', text: 'Lưu ý luật mới từ 11/06/2026: SV được làm thêm tối đa 15 giờ/tuần (nộp quá giờ có nguy cơ bị thu hồi/từ chối gia hạn permit)' }
+    ]
   }
 ];
 
@@ -506,6 +594,13 @@ const COST_MODEL = {
     bonusNote: 'Net trước thuế TNCN (~€35k–€52k gross); không còn CAF tự động',
     student: { major: { shared: 750, private: 1100, other: 450 }, mid: { shared: 420, private: 680, other: 360 } },
     junior: { major: { shared: 800, private: 1200, other: 680 }, mid: { shared: 480, private: 780, other: 600 } }
+  },
+  SE: {
+    visaAnnual: 11625,
+    juniorNetMid: 2650,
+    bonusNote: 'Ước tính quy đổi ~11 SEK = 1 EUR; lương Junior Data tại Stockholm/Gothenburg ~SEK 35k–45k gross/tháng',
+    student: { major: { shared: 600, private: 1050, other: 450 }, mid: { shared: 450, private: 800, other: 380 } },
+    junior: { major: { shared: 720, private: 1250, other: 650 }, mid: { shared: 520, private: 920, other: 560 } }
   }
 };
 
@@ -605,6 +700,28 @@ const COUNTRY_DETAILS = {
     flightAirlines: 'Bay thẳng Vietnam Airlines VN11 (~13h10, bay đêm) & Air France AF253 (~13h55, bay ngày).',
     flightTrains: 'Tàu RER / TGV từ CDG: Paris trung tâm (RER B ~35–40p) · Massy–Palaiseau/Saclay (TGV 43–49p) · Lille (TGV 49p–1h16) · Lyon Part-Dieu (TGV 1h57–2h09) · Nice (6h29–7h37).',
     leadNote: 'Lưu ý quy trình Campus France (Études en France VN) song song cổng trường (Dauphine–PSL bắt buộc cả hai!), đóng CVEC €105 & xác thực VLS-TS trên ANEF (€100) trong 3 tháng đầu.'
+  },
+  SE: {
+    slug: 'sweden.html',
+    name: 'Thụy Điển',
+    flag: '🇸🇪',
+    englishName: 'Sweden',
+    badgeClass: 'bg-sky-100 text-sky-900 border-sky-200',
+    heroGradient: 'from-sky-950 via-blue-950 to-slate-900',
+    tuitionSummary: 'SEK 150k–385k tổng (~€12.3k–€17.5k/năm)',
+    visaSummary: 'Migrationsverket: SEK 10,656/th (~€11,625/năm)',
+    postStudyVisa: '12 tháng tìm việc / mở công ty',
+    juniorSalary: 'SEK 35k–45k gross/th (~€2,300–€3,000 net)',
+    perks: 'Quy đổi tham chiếu ~11 SEK = 1 EUR. Môi trường công nghệ phát triển mạnh (Spotify, Klarna, Ericsson, Volvo). Luật mới từ 11/06/2026: SV làm thêm tối đa 15h/tuần.',
+    transportTitle: 'Ưu đãi đi lại sinh viên tại Thụy Điển',
+    transportText: 'Stockholm (SL), Gothenburg (Västtrafik) & Skåne/Lund (Skånetrafiken) đều có thẻ giảm giá sinh viên (Mecenat/Studentkortet) giảm ~25%–35% vé tháng.',
+    housingTip: 'Cần xếp hàng nhà ở sớm (SSSB ở Stockholm, AF Bostäder ở Lund, Boplats/SGS ở Gothenburg). Ở ghép hoặc phòng corridor KTX giúp chi phí ~SEK 4,500–6,500/tháng.',
+    languageDaily: 'Thân thiện tiếng Anh hàng đầu châu Âu — giao tiếp, học tập, dịch vụ hàng ngày gần như không gặp rào cản.',
+    languageWork: 'Tech & Data/AI labs (Spotify, Klarna, Volvo, AstraZeneca) tuyển tiếng Anh rộng rãi; các vai trò ngân hàng/nhà nước nội địa thường cần tiếng Thụy Điển.',
+    flightTitle: 'SGN → Stockholm Arlanda (ARN) · 1 chặng dừng (15–20h)',
+    flightAirlines: 'Qatar Airways (Doha), Emirates (Dubai), Thai Airways (Bangkok), Turkish Airlines (Istanbul), EVA Air / Singapore Airlines + SAS.',
+    flightTrains: 'Từ Arlanda (ARN): Stockholm Central (Arlanda Express 18p / tàu SL ~38–43p) · Uppsala (tàu SL/Mälartåg ~18–20p). Gothenburg bay GOT hoặc tàu SJ ~3h15.',
+    leadNote: 'MỘT cổng nộp chung UniversityAdmissions.se (mở 16/10/2026, đóng 15/01/2027, hạn giấy tờ & lệ phí SEK 900 là 01/02/2027). Kết quả công bố 01/04/2027.'
   }
 };
 
@@ -631,5 +748,9 @@ const SCHOLARSHIPS = [
   { country: 'FR', name: 'France Excellence Vietnam (ĐSQ Pháp)', status: 'closed', deadline: 'ĐÃ ĐÓNG 04/12/2026', amount: 'Toàn phần cho M2 (12 tháng)', note: 'Phỏng vấn T2–T3/2027, kết quả T4–T5/2027.' },
   { country: 'FR', name: 'France Excellence Eiffel 2027', status: 'urgent', deadline: '06/01/2027 (trường nộp CF)', amount: 'Học bổng chính phủ Pháp', note: 'Dành cho ứng viên Master dưới 29 tuổi; phần lớn trường đã khóa vòng đề cử nội bộ.' },
   { country: 'FR', name: 'emlyon Excellence Scholarship', status: 'upcoming', deadline: 'Rolling đến 15/07/2027', amount: 'Giảm 5–10% (hoặc tới 35–50% diện khác)', note: 'GMAT Focus ≥ 645 giảm 10%; Focus ≥ 595 giảm 5%.' },
-  { country: 'FR', name: 'EDHEC Excellence / ESCP Merit / HEC Foundation', status: 'upcoming', deadline: 'Ưu tiên các vòng sớm (T1–T3/2027)', amount: '10%–25%+ học phí', note: 'Nộp càng sớm cơ hội học bổng trường càng cao.' }
+  { country: 'FR', name: 'EDHEC Excellence / ESCP Merit / HEC Foundation', status: 'upcoming', deadline: 'Ưu tiên các vòng sớm (T1–T3/2027)', amount: '10%–25%+ học phí', note: 'Nộp càng sớm cơ hội học bổng trường càng cao.' },
+  { country: 'SE', name: 'SI Scholarship for Global Professionals (SISGP)', status: 'urgent', deadline: '08–24/02/2027 (14:59 CET)', amount: 'Toàn phần học phí + SEK 12,000/tháng', note: 'Việt Nam đủ điều kiện! Cần chứng minh kinh nghiệm làm việc & 2 thư giới thiệu theo mẫu SI; phải đậu admission ngày 01/04/2027.' },
+  { country: 'SE', name: 'KTH Scholarship', status: 'urgent', deadline: '15/01/2027 (song song hạn MSc)', amount: 'Miễn 100% học phí (1–2 năm)', note: 'Không bao gồm sinh hoạt phí; dành cho thí sinh đóng học phí nộp nguyện vọng 1 tại KTH.' },
+  { country: 'SE', name: 'Chalmers IPOET Scholarship', status: 'urgent', deadline: '15/01/2027 (cổng đóng tháng 1)', amount: 'Giảm 75% học phí', note: 'Ưu tiên ứng viên chọn Chalmers ở nguyện vọng 1 trên UniversityAdmissions.se.' },
+  { country: 'SE', name: 'Lund / Uppsala / Stockholm Global Scholarship', status: 'upcoming', deadline: 'Tháng 02/2027 (sau khi nộp UA)', amount: 'Miễn một phần hoặc toàn bộ học phí', note: 'Xét theo thành tích học tập (merit) cho sinh viên ngoài EU/EEA.' }
 ];
