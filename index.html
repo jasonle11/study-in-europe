@@ -25,9 +25,10 @@
             <i data-lucide="compass" class="w-3.5 h-3.5"></i> Kỳ nhập học 2027–2028 · 100% tiếng Anh
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">StudyInEurope</h1>
-          <p class="text-sm text-slate-300 max-w-2xl">Trang tổng hợp so sánh nhanh <strong>Bỉ, Hà Lan, Đức, Pháp và Thụy Điển</strong> cho bậc Thạc sĩ ngành Data Science &amp; Business Analytics. Bấm vào từng quốc gia để mở trang chi tiết riêng.</p>
+          <p class="text-sm text-slate-300 max-w-2xl">Trang tổng hợp so sánh nhanh <strong>Bỉ, Hà Lan, Đức, Pháp và Thụy Điển</strong> cho bậc Thạc sĩ ngành Data Science, Business Analytics &amp; Financial Engineering. Bấm vào từng quốc gia để mở trang chi tiết riêng.</p>
         </div>
         <div class="flex flex-wrap gap-2 text-xs">
+          <a href="finder.html" class="px-3.5 py-2 rounded-lg bg-white text-slate-900 hover:bg-slate-100 font-bold transition">Tìm chương trình</a>
           <a href="#deadlines" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 font-semibold transition">Lịch nộp hồ sơ</a>
           <a href="#scholarships" class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold transition">Học bổng</a>
         </div>
@@ -41,7 +42,7 @@
     <section class="space-y-4">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <h2 class="text-lg font-bold text-slate-900">Chọn quốc gia để xem trang chi tiết riêng</h2>
-        <span class="text-xs text-slate-500">Tổng cộng 33 chương trình 100% tiếng Anh</span>
+        <span class="text-xs text-slate-500">Tổng cộng <span id="programCount"></span> chương trình 100% tiếng Anh · <a href="finder.html" class="font-bold text-blue-700 hover:underline">Tìm &amp; lọc tất cả →</a></span>
       </div>
       <div id="countryCards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4"></div>
     </section>
@@ -77,10 +78,10 @@
         <tbody class="divide-y divide-slate-100 text-slate-700">
           <tr>
             <td class="py-2.5 px-3 font-semibold">Học phí Non-EEA/năm</td>
-            <td class="py-2.5 px-3">~€3,600–€9,493</td>
+            <td class="py-2.5 px-3">~€4,057–€12,558</td>
             <td class="py-2.5 px-3">€19,900–€34,200</td>
             <td class="py-2.5 px-3">€0 (RWTH/HH/LMU) · €1,500/kỳ (BW) · €4k–€6.9k/kỳ (TUM)</td>
-            <td class="py-2.5 px-3">€3,950 (công lập) · €28.2k–€58.9k (Grandes Écoles)</td>
+            <td class="py-2.5 px-3">€3,950 (công lập) · €28.2k–€61.4k (Grandes Écoles)</td>
             <td class="py-2.5 px-3">SEK 150k–385k tổng (~€12.3k–€17.5k/năm)</td>
           </tr>
           <tr>
@@ -222,7 +223,7 @@
                 <p class="text-xs text-slate-500 mt-0.5">${d.tuitionSummary}</p>
               </div>
               <div class="space-y-1.5 text-xs text-slate-700 pt-1">
-                <p><strong>Hạn sớm nhất:</strong> ${soonest.deadlineLabel.split(' ')[0]} <span class="text-blue-700 font-semibold">(còn ${days} ngày)</span></p>
+                <p><strong>Hạn sớm nhất:</strong> ${soonest.deadline.split('-').reverse().join('/')} <span class="text-blue-700 font-semibold">(còn ${days} ngày)</span></p>
                 <p><strong>CMTC Visa:</strong> ${d.visaSummary}</p>
                 <p><strong>Visa sau TN:</strong> ${d.postStudyVisa}</p>
               </div>
@@ -314,6 +315,7 @@
       });
     }
 
+    document.getElementById('programCount').textContent = PROGRAMS.length;
     renderCountryCards();
     renderUrgentDeadlines();
     renderHubScholarships();

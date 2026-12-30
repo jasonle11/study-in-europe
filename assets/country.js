@@ -124,7 +124,7 @@
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div class="bg-slate-50 rounded-lg p-2">
                 <p class="text-[10px] text-slate-500 uppercase font-medium">Hạn xin học</p>
-                <p class="font-bold text-slate-900 mt-0.5">${p.deadlineLabel.split(' ')[0]} <span class="${dClass} text-[10px]">(${d}d)</span></p>
+                <p class="font-bold text-slate-900 mt-0.5">${p.deadline.split('-').reverse().join('/')} <span class="${dClass} text-[10px]">(${d}d)</span></p>
               </div>
               <div class="bg-slate-50 rounded-lg p-2">
                 <p class="text-[10px] text-slate-500 uppercase font-medium">Học phí Non-EEA</p>
