@@ -78,10 +78,10 @@
         <tbody class="divide-y divide-slate-100 text-slate-700">
           <tr>
             <td class="py-2.5 px-3 font-semibold">Học phí Non-EEA/năm</td>
-            <td class="py-2.5 px-3">~€3,600–€11,889</td>
+            <td class="py-2.5 px-3">~€4,057–€12,558</td>
             <td class="py-2.5 px-3">€19,900–€34,200</td>
             <td class="py-2.5 px-3">€0 (RWTH/HH/LMU) · €1,500/kỳ (BW) · €4k–€6.9k/kỳ (TUM)</td>
-            <td class="py-2.5 px-3">€3,950 (công lập) · €28.2k–€58.9k (Grandes Écoles)</td>
+            <td class="py-2.5 px-3">€3,950 (công lập) · €28.2k–€61.4k (Grandes Écoles)</td>
             <td class="py-2.5 px-3">SEK 150k–385k tổng (~€12.3k–€17.5k/năm)</td>
           </tr>
           <tr>
@@ -223,7 +223,7 @@
                 <p class="text-xs text-slate-500 mt-0.5">${d.tuitionSummary}</p>
               </div>
               <div class="space-y-1.5 text-xs text-slate-700 pt-1">
-                <p><strong>Hạn sớm nhất:</strong> ${soonest.deadlineLabel.split(' ')[0]} <span class="text-blue-700 font-semibold">(còn ${days} ngày)</span></p>
+                <p><strong>Hạn sớm nhất:</strong> ${soonest.deadline.split('-').reverse().join('/')} <span class="text-blue-700 font-semibold">(còn ${days} ngày)</span></p>
                 <p><strong>CMTC Visa:</strong> ${d.visaSummary}</p>
                 <p><strong>Visa sau TN:</strong> ${d.postStudyVisa}</p>
               </div>
