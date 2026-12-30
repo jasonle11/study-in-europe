@@ -81,9 +81,9 @@
   }
 
   function deadlineBadge(days) {
-    if (days < 0) return '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">Đã hết hạn</span>';
+    if (days < 0) return '<span class="whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">Đã hết hạn</span>';
     const color = days <= 30 ? 'bg-red-100 text-red-800' : days <= 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-800';
-    return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${color}">${days === 0 ? 'Hôm nay' : `Còn ${days} ngày`}</span>`;
+    return `<span class="whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold ${color}">${days === 0 ? 'Hôm nay' : `Còn ${days} ngày`}</span>`;
   }
 
   function card(p) {
