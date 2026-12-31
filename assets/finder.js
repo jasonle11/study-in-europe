@@ -1,12 +1,9 @@
-// Cross-country programme search for finder.html. Reads PROGRAMS and COUNTRY_DETAILS from data.js.
+// Cross-country programme search for finder.html. Reads data.js and site.js.
 (function () {
-  const SAVED_KEY = 'sie_saved_programs';
   const SELECTS = { field: 'ALL', gmat: 'ALL', duration: 'ALL', budget: 'ALL', sort: 'deadline' };
   const CHECKS = ['open', 'saved'];
-  const $ = id => document.getElementById(id);
 
   const countries = new Set();
-  const saved = loadSaved();
 
   // Lets "thuy dien" match "Thụy Điển".
   function normalize(text) {
@@ -17,20 +14,6 @@
     const c = COUNTRY_DETAILS[p.country];
     return [p.id, normalize([p.name, p.univ, p.city, p.field, c.name, c.englishName, p.prereq, p.english].join(' '))];
   }));
-
-  function loadSaved() {
-    try {
-      const ids = JSON.parse(localStorage.getItem(SAVED_KEY));
-      const known = new Set(PROGRAMS.map(p => p.id));
-      return new Set(Array.isArray(ids) ? ids.filter(id => known.has(id)) : []);
-    } catch (e) {
-      return new Set();
-    }
-  }
-
-  function storeSaved() {
-    try { localStorage.setItem(SAVED_KEY, JSON.stringify([...saved])); } catch (e) {}
-  }
 
   // Filters live in the URL so a search can be bookmarked or shared.
   function readUrl() {
@@ -54,7 +37,9 @@
     CHECKS.forEach(id => { if ($(id).checked) params.set(id, '1'); });
     const query = params.toString();
     history.replaceState(null, '', query ? `?${query}` : location.pathname);
-    $('reset').classList.toggle('hidden', !query);
+    $('reset').hidden = !query;
+    const extra = ['field', 'gmat', 'duration', 'budget'].filter(id => $(id).value !== 'ALL').length;
+    $('more').textContent = extra ? `Bộ lọc khác (đang dùng ${extra})` : 'Bộ lọc khác';
   }
 
   function findPrograms() {
@@ -68,10 +53,8 @@
       (duration === 'ALL' || (duration === 'long') === (p.duration >= 2)) &&
       (budget === 'ALL' || p.tuition <= Number(budget)) &&
       (!$('open').checked || daysUntil(p.deadline) >= 0) &&
-      (!$('saved').checked || saved.has(p.id)));
+      (!$('saved').checked || savedIds.has(p.id)));
 
-    // Programmes whose deadline has passed always go last when sorting by deadline.
-    const byDeadline = (a, b) => (daysUntil(a.deadline) < 0) - (daysUntil(b.deadline) < 0) || a.deadline.localeCompare(b.deadline);
     const sorters = {
       deadline: byDeadline,
       tuition: (a, b) => a.tuition - b.tuition || byDeadline(a, b),
@@ -80,60 +63,16 @@
     return list.sort(sorters[sort]);
   }
 
-  function deadlineBadge(days) {
-    if (days < 0) return '<span class="whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">Đã hết hạn</span>';
-    const color = days <= 30 ? 'bg-red-100 text-red-800' : days <= 70 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-50 text-emerald-800';
-    return `<span class="whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold ${color}">${days === 0 ? 'Hôm nay' : `Còn ${days} ngày`}</span>`;
-  }
-
-  function card(p) {
-    const c = COUNTRY_DETAILS[p.country];
-    const isSaved = saved.has(p.id);
-    return `
-      <article class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-sm">
-        <div class="flex items-center justify-between gap-2">
-          <a href="${c.slug}" class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${c.badgeClass} hover:underline">${c.flag} ${c.name} · ${p.city}</a>
-          <button type="button" data-save="${p.id}" aria-pressed="${isSaved}" aria-label="Lưu ${p.name}, ${p.univ}" class="shrink-0 px-2.5 py-1 rounded-lg border text-xs font-semibold ${isSaved ? 'bg-blue-900 border-blue-900 text-white' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'}">${isSaved ? 'Đã lưu' : 'Lưu'}</button>
-        </div>
-        <div>
-          <p class="text-xs font-semibold text-blue-800">${p.univ}</p>
-          <h2 class="text-sm font-bold text-slate-900 leading-snug mt-0.5">${p.name}</h2>
-        </div>
-        <dl class="text-xs text-slate-700 space-y-1.5">
-          <div><dt class="inline font-semibold">Hạn nộp:</dt> <dd class="inline">${p.deadlineLabel} ${deadlineBadge(daysUntil(p.deadline))}</dd></div>
-          <div><dt class="inline font-semibold">Học phí:</dt> <dd class="inline">${p.tuitionLabel}</dd></div>
-          <div><dt class="inline font-semibold">Thời lượng:</dt> <dd class="inline">${p.durationLabel}</dd></div>
-          <div><dt class="inline font-semibold">GMAT / GRE:</dt> <dd class="inline">${p.gmatLabel}</dd></div>
-        </dl>
-        <details class="text-xs text-slate-700">
-          <summary class="cursor-pointer font-semibold text-blue-800">Yêu cầu đầu vào</summary>
-          <div class="mt-2 space-y-1.5 leading-relaxed">
-            <p><strong>Nền tảng:</strong> ${p.prereq}</p>
-            <p><strong>Tiếng Anh:</strong> ${p.english}</p>
-            <p><strong>GMAT / GRE:</strong> ${p.gmatDetail}</p>
-            <p><strong>Thư giới thiệu:</strong> ${p.lor}</p>
-            <p><strong>Học bổng:</strong> ${p.scholarship}</p>
-          </div>
-        </details>
-        <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline">Nguồn: trang của trường <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
-      </article>`;
-  }
-
   function renderChips() {
-    $('countryChips').innerHTML = Object.entries(COUNTRY_DETAILS).map(([code, c]) => {
-      const on = countries.has(code);
-      return `<button type="button" data-country="${code}" aria-pressed="${on}" class="px-3 py-1.5 rounded-full border text-xs font-semibold ${on ? 'bg-blue-900 border-blue-900 text-white' : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'}">${c.flag} ${c.name}</button>`;
-    }).join('');
+    $('countryChips').innerHTML = COUNTRY_CODES.map(code => chip('data-country', code, COUNTRY_DETAILS[code].name, countries.has(code))).join('');
   }
 
   function render() {
     const list = findPrograms();
-    $('count').textContent = `${list.length}/${PROGRAMS.length} chương trình`;
-    $('savedCount').textContent = saved.size;
-    $('results').innerHTML = list.length ? list.map(card).join('')
-      : '<p class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center text-slate-600 text-sm">Không có chương trình phù hợp. Thử bớt một bộ lọc.</p>';
+    $('count').textContent = `${list.length} chương trình`;
+    $('savedCount').textContent = savedIds.size;
+    $('results').innerHTML = list.length ? programList(list) : '<p class="empty">Không có chương trình phù hợp. Thử bỏ bớt một bộ lọc.</p>';
     writeUrl();
-    if (window.lucide) lucide.createIcons();
   }
 
   $('filters').addEventListener('input', render);
@@ -147,13 +86,11 @@
     render();
   });
 
-  $('results').addEventListener('click', e => {
-    const id = e.target.closest('[data-save]')?.dataset.save;
-    if (!id) return;
-    if (!saved.delete(id)) saved.add(id);
-    storeSaved();
-    render();
-    $('results').querySelector(`[data-save="${id}"]`)?.focus();
+  $('onlyShown').addEventListener('input', render);
+
+  document.addEventListener('savedchange', () => {
+    if ($('saved').checked) { render(); $('saved').focus(); }
+    else $('savedCount').textContent = savedIds.size;
   });
 
   $('reset').addEventListener('click', () => {
@@ -164,6 +101,7 @@
     $('q').focus();
   });
 
+  if (matchMedia('(min-width: 761px)').matches) $('moreBox').open = true;
   readUrl();
   renderChips();
   render();

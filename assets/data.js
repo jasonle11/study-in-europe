@@ -780,7 +780,7 @@ const COUNTRY_DETAILS = {
     heroGradient: 'from-sky-950 via-blue-950 to-slate-900',
     tuitionSummary: 'SEK 150k–385k tổng (~€12.3k–€17.5k/năm)',
     visaSummary: 'Migrationsverket: SEK 10,656/th (~€11,625/năm)',
-    postStudyVisa: '12 tháng tìm việc / mở công ty',
+    postStudyVisa: '12 tháng tìm việc / mở công ty (phí SEK 1,500)',
     juniorSalary: 'SEK 35k–45k gross/th (~€2,300–€3,000 net)',
     perks: 'Quy đổi tham chiếu ~11 SEK = 1 EUR. Môi trường công nghệ phát triển mạnh (Spotify, Klarna, Ericsson, Volvo). Luật mới từ 11/06/2026: SV làm thêm tối đa 15h/tuần.',
     transportTitle: 'Ưu đãi đi lại sinh viên tại Thụy Điển',
